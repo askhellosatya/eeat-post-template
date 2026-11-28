@@ -2,7 +2,7 @@
 	"name": "hs-eeat-single-post-template",
 	"version": "1.0.0",
 	"private": true,
-	"description": "WordPress plugin boilerplate: a starter kit for building plugins.",
+	"description": "A clean single post template that builds reader trust: author box with credentials, sticky table of contents, FAQ, sources and E-E-A-T schema.",
 	"license": "GPL-3.0-or-later",
 	"engines": {
 		"node": "^20.19.0 || >=22.12.0"

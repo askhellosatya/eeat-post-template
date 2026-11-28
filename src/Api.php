@@ -55,35 +55,6 @@ class Api {
 		return array_key_exists( $key, $settings ) ? $settings[ $key ] : $fallback;
 	}
 
-	/*
-	 * ------------------------------------------------------------------
-	 * Security
-	 * ------------------------------------------------------------------
-	 */
-
-	/**
-	 * Check a request's nonce and the user's capability. Both are needed: the
-	 * nonce proves the request came from your own page, the capability proves
-	 * this user may do it.
-	 *
-	 * The capability is required on purpose, so it can't be forgotten. Use the
-	 * one that fits the action: 'manage_options' for settings, 'edit_posts' for
-	 * content, 'read' for any logged-in user. For an action open to visitors
-	 * (wp_ajax_nopriv_*), don't use this helper: check only the nonce with
-	 * check_ajax_referer(), and treat everything in the request as untrusted.
-	 *
-	 * @param string $action     Nonce action.
-	 * @param string $capability Capability the current user must have.
-	 * @param string $field      Request field holding the nonce.
-	 * @return bool
-	 */
-	public static function verify_request( $action, $capability, $field = 'nonce' ) {
-		if ( ! check_ajax_referer( $action, $field, false ) ) {
-			return false;
-		}
-		return current_user_can( $capability );
-	}
-
 	/**
 	 * HTML the plugin may print: post content tags plus what blocks and
 	 * templates need (data-* and ARIA attributes, hidden, tabindex, style,
@@ -232,55 +203,6 @@ class Api {
 			include $eeat_pt_file;
 		} )( $file, $args );
 		return (string) ob_get_clean();
-	}
-
-	/*
-	 * ------------------------------------------------------------------
-	 * Email
-	 * ------------------------------------------------------------------
-	 */
-
-	/**
-	 * Replace {placeholders} in a text, e.g. 'Hi {name}' with array( 'name' => 'Asha' ).
-	 * Keys may be given with or without braces. Unknown placeholders are left as they are.
-	 *
-	 * @param string               $text Text with placeholders.
-	 * @param array<string, mixed> $vars Placeholder values.
-	 * @return string
-	 */
-	public static function replace_placeholders( $text, array $vars ) {
-		$pairs = array();
-		foreach ( $vars as $key => $value ) {
-			$pairs[ '{' . trim( (string) $key, '{}' ) . '}' ] = (string) $value;
-		}
-		return strtr( (string) $text, $pairs );
-	}
-
-	/**
-	 * Send an HTML email with {placeholders} replaced in the subject and body.
-	 * {site_name} and {site_url} are always available.
-	 *
-	 * @param string|string[]      $to      Recipient(s).
-	 * @param string               $subject Subject, may contain placeholders.
-	 * @param string               $body    HTML body, may contain placeholders.
-	 * @param array<string, mixed> $vars    Placeholder values.
-	 * @return bool Whether wp_mail() accepted the email.
-	 */
-	public static function send_email( $to, $subject, $body, array $vars = array() ) {
-		$vars = array_merge(
-			array(
-				'site_name' => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
-				'site_url'  => home_url( '/' ),
-			),
-			$vars
-		);
-
-		return wp_mail(
-			$to,
-			wp_strip_all_tags( self::replace_placeholders( $subject, $vars ) ),
-			wpautop( self::replace_placeholders( $body, $vars ) ),
-			array( 'Content-Type: text/html; charset=UTF-8' )
-		);
 	}
 
 	/*

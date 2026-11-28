@@ -16,6 +16,8 @@
  * }
  */
 
+use HelloSatya\EEATPostTemplate\Api;
+
 defined( 'ABSPATH' ) || exit;
 
 $eeat_pt_label = __( 'Table of contents', 'hs-eeat-single-post-template' );
@@ -37,13 +39,13 @@ if ( 'sidebar' === $args['context'] ) :
 	?>
 	<nav class="eeat-pt-toc eeat-pt-toc--sidebar" aria-label="<?php echo esc_attr( $eeat_pt_label ); ?>">
 		<p class="eeat-pt-sidebar__title"><?php echo esc_html( $eeat_pt_title ); ?></p>
-		<?php echo $eeat_pt_list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
+		<?php echo wp_kses( $eeat_pt_list, Api::allowed_html() ); ?>
 	</nav>
 <?php else : ?>
 	<nav class="eeat-pt-toc eeat-pt-toc--inline" aria-label="<?php echo esc_attr( $eeat_pt_label ); ?>">
 		<details>
 			<summary><?php echo esc_html( $eeat_pt_title ); ?></summary>
-			<?php echo $eeat_pt_list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
+			<?php echo wp_kses( $eeat_pt_list, Api::allowed_html() ); ?>
 		</details>
 	</nav>
 	<?php
