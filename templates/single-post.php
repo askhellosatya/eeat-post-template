@@ -8,7 +8,7 @@
  * contents, share buttons and related posts. Uses the theme's header and
  * footer. Block themes use the block template from src/Blocks/Blocks.php.
  *
- * Override: copy to <theme>/eeat-post-template/single-post.php.
+ * Override: copy to <theme>/hs-eeat-single-post-template/single-post.php.
  *
  * @package HelloSatya\EEATPostTemplate
  */
@@ -57,7 +57,7 @@ get_header();
 		</div>
 
 		<?php if ( '' !== $eeat_pt_sidebar ) : ?>
-			<aside class="eeat-pt-sidebar" aria-label="<?php esc_attr_e( 'Post sidebar', 'eeat-post-template' ); ?>">
+			<aside class="eeat-pt-sidebar" aria-label="<?php esc_attr_e( 'Post sidebar', 'hs-eeat-single-post-template' ); ?>">
 				<?php echo wp_kses( $eeat_pt_sidebar, Api::allowed_html() ); ?>
 			</aside>
 		<?php endif; ?>

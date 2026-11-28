@@ -21,7 +21,7 @@ require_once $eeat_pt_tests_dir . '/includes/functions.php';
 tests_add_filter(
 	'muplugins_loaded',
 	static function () {
-		require dirname( __DIR__, 2 ) . '/eeat-post-template.php';
+		require dirname( __DIR__, 2 ) . '/hs-eeat-single-post-template.php';
 	}
 );
 

@@ -1,22 +1,19 @@
-# EEAT Post Template
+# HS EEAT Single Post Template
 
-A writer-friendly single post template for WordPress that adds E-E-A-T signals
-(experience, expertise, authoritativeness, trust): an author byline with
-credentials, published and updated dates, a quick answer box, a disclosure
-notice, an FAQ, an author bio box and Article, Person and FAQPage schema.
+**A clean single post template for WordPress that builds reader trust: author box with credentials, sticky table of contents, FAQ, sources and E-E-A-T schema.**
+
+Every post shows who wrote it, why they know the topic, when it was updated and where the facts come from, and tells search engines the same with structured data. Writers fill in a few plain fields; the plugin does the layout and the schema.
 
 By [HelloSatya](https://hellosatya.com) · Satyam Vishwakarma
 
-## Try it in your browser
+[**Try it in your browser →**](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/hs-eeat-single-post-template/main/.wordpress-org/blueprints/blueprint.json)
+A temporary WordPress site with the latest release and a sample post. Nothing is saved.
 
-[Open it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/eeat-post-template/main/.wordpress-org/blueprints/blueprint.json):
-a temporary WordPress site with the latest release and a sample post. Nothing is saved.
-
-## How it works
+## What you get
 
 ```
 ┌───────────────────────────────────────────┬──────────────────────┐
-│ Categories                                 │ On this page (TOC)   │
+│ Category                                   │ On this page (TOC)   │
 │ Title                                      │  sticky, highlights  │
 │ Summary (own summary, or the excerpt)      │  the current section │
 │ Author · job title · dates · reading time  │ Share this post      │
@@ -29,28 +26,36 @@ a temporary WordPress site with the latest release and a sample post. Nothing is
 └───────────────────────────────────────────┴──────────────────────┘
 ```
 
-| Where | What |
-|---|---|
-| Post screen → **E-E-A-T details** | Summary, disclosure, FAQ, sources, reviewer, and a switch back to the theme's layout |
-| Users → Profile → **Author expertise** | Job title, credentials, expertise, profile links (shown as social icons) |
-| Settings → **EEAT Post Template** | Placement, featured image position, which parts show, table of contents, share buttons, related posts, editorial policy, default disclosure, schema, accent colour |
+- **Author byline and author box:** photo, job title, credentials, expertise, social icons, "Reviewed by" and an editorial policy link.
+- **Summary, disclosure, FAQ and sources** from one "E-E-A-T details" box under the editor.
+- **Sticky table of contents** from the post's headings, **share buttons** (plain links, no trackers) and **related posts**.
+- **Schema:** BlogPosting, Person, publisher, reviewer and FAQPage as JSON-LD. Skipped automatically when an SEO plugin already adds schema.
+- **Any theme:** a block template for block themes, a PHP template for classic themes, or the parts inside your theme's own layout. One column on phones.
 
-Placement:
+## Quick start
 
-- **Replace the single post template** (default): classic themes use `templates/single-post.php`; block themes get the `single-eeat-post` block template (WordPress 6.7+), which goes first in the single template hierarchy. On screens under 1000px the layout is one column: the table of contents folds into the top of the post, and the share buttons and related posts move below it.
-- **Inside the post content** (any theme): `the_content` gets the summary, author, table of contents and disclosure before the text, and the FAQ, sources, author box, share buttons and related posts after it.
-- **Manual:** only where the **E-E-A-T section** block is placed.
-
-Each part is a template in `templates/parts/` that a theme can override in
-`<theme>/eeat-post-template/parts/`. Icons come from the core Social Icons block.
-Filters: `eeat_pt_post_types`, `eeat_pt_post_data`, `eeat_pt_schema`,
-`eeat_pt_seo_plugin_active`, `eeat_pt_block_template`, `eeat_pt_share_networks`,
-`eeat_pt_related_query`, `eeat_pt_template`.
+1. Install and activate the plugin.
+2. **Users → Profile:** add your job title, credentials, expertise and profile links.
+3. **Edit a post:** fill in the E-E-A-T details box (summary, disclosure, FAQ, sources, reviewer).
+4. Optional: **Settings → HS EEAT Single Post Template** for placement, featured image position, sidebar parts, editorial policy, default disclosure, schema and accent colour.
 
 ## Requirements
 
-- WordPress 6.5 or later
+- WordPress 6.5 or later (6.7 or later for the block theme template)
 - PHP 7.4 or later
+
+## For developers
+
+| Where | What |
+|---|---|
+| `templates/single-post.php` | Two-column template for classic themes |
+| `src/Blocks/Blocks.php` | `single-eeat-post` block template for block themes, and the **E-E-A-T section** block |
+| `templates/parts/` | One template per part; override in `<theme>/hs-eeat-single-post-template/parts/` |
+| `src/Frontend/Schema.php` | JSON-LD graph |
+
+Filters: `eeat_pt_post_types`, `eeat_pt_post_data`, `eeat_pt_schema`, `eeat_pt_seo_plugin_active`,
+`eeat_pt_block_template`, `eeat_pt_share_networks`, `eeat_pt_related_query`, `eeat_pt_template`.
+Settings and post data use the `eeat_pt_` prefix. Icons come from the core Social Icons block.
 
 ## Development
 

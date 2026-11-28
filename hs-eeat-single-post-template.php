@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       EEAT Post Template
- * Plugin URI:        https://github.com/askhellosatya/eeat-post-template
- * Description:       A writer-friendly single post template that adds E-E-A-T signals: author byline, quick answer, disclosure, FAQ, author bio and schema.
+ * Plugin Name:       HS EEAT Single Post Template – Author Box, TOC & FAQ Schema
+ * Plugin URI:        https://github.com/askhellosatya/hs-eeat-single-post-template
+ * Description:       A clean single post template that builds reader trust: author box with credentials, sticky table of contents, FAQ, sources and E-E-A-T schema.
  * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
@@ -10,7 +10,7 @@
  * Author URI:        https://hellosatya.com
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       eeat-post-template
+ * Text Domain:       hs-eeat-single-post-template
  * Domain Path:       /languages
  *
  * @package HelloSatya\EEATPostTemplate

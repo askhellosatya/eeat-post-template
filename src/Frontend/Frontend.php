@@ -4,7 +4,7 @@
  *
  * The parts are templates in templates/parts/ (header, summary, byline, toc,
  * disclosure, faq, sources, author, share, related), which a theme can
- * override by copying them to <theme>/eeat-post-template/parts/. Where they
+ * override by copying them to <theme>/hs-eeat-single-post-template/parts/. Where they
  * go depends on the Placement setting (Data::placement()):
  *
  * - template: a two-column layout. Classic themes get
@@ -101,7 +101,7 @@ class Frontend extends Api {
 			self::HANDLE,
 			'eeatPtData',
 			array(
-				'copied' => __( 'Link copied', 'eeat-post-template' ),
+				'copied' => __( 'Link copied', 'hs-eeat-single-post-template' ),
 			)
 		);
 	}

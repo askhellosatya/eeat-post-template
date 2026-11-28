@@ -1,7 +1,7 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "EEAT Post Template demo",
+		"title": "HS EEAT Single Post Template demo",
 		"description": "Installs the latest release with a sample post that uses the E-E-A-T layout.",
 		"author": "askhellosatya"
 	},
@@ -19,7 +19,7 @@
 			"step": "installPlugin",
 			"pluginData": {
 				"resource": "url",
-				"url": "https://github.com/askhellosatya/eeat-post-template/releases/latest/download/eeat-post-template.zip"
+				"url": "https://github.com/askhellosatya/hs-eeat-single-post-template/releases/latest/download/hs-eeat-single-post-template.zip"
 			},
 			"options": {
 				"activate": true
@@ -28,7 +28,7 @@
 		{
 			"step": "setSiteOptions",
 			"options": {
-				"blogname": "EEAT Post Template demo",
+				"blogname": "HS EEAT Single Post Template demo",
 				"permalink_structure": "/%postname%/"
 			}
 		},

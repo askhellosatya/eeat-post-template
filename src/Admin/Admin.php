@@ -57,7 +57,7 @@ class Admin extends Api {
 	 */
 	public function add_settings_link( $links ) {
 		$url = admin_url( 'options-general.php?page=' . Settings::PAGE );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'eeat-post-template' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'hs-eeat-single-post-template' ) . '</a>' );
 		return $links;
 	}
 }

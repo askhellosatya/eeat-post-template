@@ -2,42 +2,40 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: EEAT Post Template 1.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/eeat-post-template\n"
+"Project-Id-Version: HS EEAT Single Post Template – Author Box, TOC & FAQ Schema 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hs-eeat-single-post-template\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T18:54:46+00:00\n"
+"POT-Creation-Date: 2026-11-28T19:14:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: eeat-post-template\n"
+"X-Domain: hs-eeat-single-post-template\n"
 
 #. Plugin Name of the plugin
-#: eeat-post-template.php
-#: src/Admin/Settings.php:273
-#: src/Admin/Settings.php:274
-msgid "EEAT Post Template"
+#: hs-eeat-single-post-template.php
+msgid "HS EEAT Single Post Template – Author Box, TOC & FAQ Schema"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: eeat-post-template.php
-msgid "https://github.com/askhellosatya/eeat-post-template"
+#: hs-eeat-single-post-template.php
+msgid "https://github.com/askhellosatya/hs-eeat-single-post-template"
 msgstr ""
 
 #. Description of the plugin
-#: eeat-post-template.php
-msgid "A writer-friendly single post template that adds E-E-A-T signals: author byline, quick answer, disclosure, FAQ, author bio and schema."
+#: hs-eeat-single-post-template.php
+msgid "A clean single post template that builds reader trust: author box with credentials, sticky table of contents, FAQ, sources and E-E-A-T schema."
 msgstr ""
 
 #. Author of the plugin
-#: eeat-post-template.php
+#: hs-eeat-single-post-template.php
 msgid "Satyam Vishwakarma"
 msgstr ""
 
 #. Author URI of the plugin
-#: eeat-post-template.php
+#: hs-eeat-single-post-template.php
 msgid "https://hellosatya.com"
 msgstr ""
 
@@ -407,6 +405,11 @@ msgstr ""
 
 #: src/Admin/Settings.php:222
 msgid "When the plugin is deleted, also delete its settings, the E-E-A-T details of every post and the author profile fields."
+msgstr ""
+
+#: src/Admin/Settings.php:273
+#: src/Admin/Settings.php:274
+msgid "HS EEAT Single Post Template"
 msgstr ""
 
 #: src/Admin/Settings.php:536

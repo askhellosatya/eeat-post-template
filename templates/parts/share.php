@@ -3,7 +3,7 @@
  * Share buttons: plain share links (no scripts from the networks) and a
  * copy-link button.
  *
- * Override: copy to <theme>/eeat-post-template/parts/share.php.
+ * Override: copy to <theme>/hs-eeat-single-post-template/parts/share.php.
  *
  * @package HelloSatya\EEATPostTemplate
  *
@@ -19,23 +19,23 @@ $eeat_pt_title = rawurlencode( wp_specialchars_decode( wp_strip_all_tags( (strin
 
 $eeat_pt_networks = array(
 	'x'        => array(
-		'label' => __( 'Share on X', 'eeat-post-template' ),
+		'label' => __( 'Share on X', 'hs-eeat-single-post-template' ),
 		'url'   => 'https://x.com/intent/post?url=' . $eeat_pt_url . '&text=' . $eeat_pt_title,
 	),
 	'linkedin' => array(
-		'label' => __( 'Share on LinkedIn', 'eeat-post-template' ),
+		'label' => __( 'Share on LinkedIn', 'hs-eeat-single-post-template' ),
 		'url'   => 'https://www.linkedin.com/sharing/share-offsite/?url=' . $eeat_pt_url,
 	),
 	'facebook' => array(
-		'label' => __( 'Share on Facebook', 'eeat-post-template' ),
+		'label' => __( 'Share on Facebook', 'hs-eeat-single-post-template' ),
 		'url'   => 'https://www.facebook.com/sharer/sharer.php?u=' . $eeat_pt_url,
 	),
 	'whatsapp' => array(
-		'label' => __( 'Share on WhatsApp', 'eeat-post-template' ),
+		'label' => __( 'Share on WhatsApp', 'hs-eeat-single-post-template' ),
 		'url'   => 'https://wa.me/?text=' . $eeat_pt_title . '%20' . $eeat_pt_url,
 	),
 	'mail'     => array(
-		'label' => __( 'Share by email', 'eeat-post-template' ),
+		'label' => __( 'Share by email', 'hs-eeat-single-post-template' ),
 		'url'   => 'mailto:?subject=' . $eeat_pt_title . '&body=' . $eeat_pt_url,
 	),
 );
@@ -49,7 +49,7 @@ $eeat_pt_networks = array(
 $eeat_pt_networks = (array) apply_filters( 'eeat_pt_share_networks', $eeat_pt_networks, $args['data'] );
 ?>
 <div class="eeat-pt-share eeat-pt-share--<?php echo esc_attr( $args['context'] ); ?>">
-	<p class="eeat-pt-sidebar__title"><?php esc_html_e( 'Share this post', 'eeat-post-template' ); ?></p>
+	<p class="eeat-pt-sidebar__title"><?php esc_html_e( 'Share this post', 'hs-eeat-single-post-template' ); ?></p>
 	<ul class="eeat-pt-share__list">
 		<?php foreach ( $eeat_pt_networks as $eeat_pt_service => $eeat_pt_network ) : ?>
 			<li>
@@ -60,9 +60,9 @@ $eeat_pt_networks = (array) apply_filters( 'eeat_pt_share_networks', $eeat_pt_ne
 			</li>
 		<?php endforeach; ?>
 		<li>
-			<button type="button" class="eeat-pt-icon-button eeat-pt-share__copy" data-url="<?php echo esc_url( $args['data']['url'] ); ?>" title="<?php esc_attr_e( 'Copy link', 'eeat-post-template' ); ?>">
+			<button type="button" class="eeat-pt-icon-button eeat-pt-share__copy" data-url="<?php echo esc_url( $args['data']['url'] ); ?>" title="<?php esc_attr_e( 'Copy link', 'hs-eeat-single-post-template' ); ?>">
 				<?php echo wp_kses( Frontend::icon( 'chain' ), Frontend::allowed_html() ); ?>
-				<span class="screen-reader-text"><?php esc_html_e( 'Copy link', 'eeat-post-template' ); ?></span>
+				<span class="screen-reader-text"><?php esc_html_e( 'Copy link', 'hs-eeat-single-post-template' ); ?></span>
 			</button>
 		</li>
 	</ul>

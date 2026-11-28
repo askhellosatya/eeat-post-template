@@ -48,110 +48,110 @@ class Settings extends Api {
 	public static function fields() {
 		$sections = array(
 			'layout'   => array(
-				'title'       => __( 'Post layout', 'eeat-post-template' ),
-				'description' => __( 'Where the E-E-A-T parts appear on single posts, and which ones show.', 'eeat-post-template' ),
+				'title'       => __( 'Post layout', 'hs-eeat-single-post-template' ),
+				'description' => __( 'Where the E-E-A-T parts appear on single posts, and which ones show.', 'hs-eeat-single-post-template' ),
 				'fields'      => array(
 					'placement'         => array(
 						'type'        => 'select',
-						'label'       => __( 'Placement', 'eeat-post-template' ),
+						'label'       => __( 'Placement', 'hs-eeat-single-post-template' ),
 						'default'     => 'template',
 						'options'     => array(
-							'template' => __( 'Replace the single post template', 'eeat-post-template' ),
-							'auto'     => __( 'Inside the post content (keeps the theme\'s layout)', 'eeat-post-template' ),
-							'manual'   => __( 'Only where I add the E-E-A-T section block', 'eeat-post-template' ),
+							'template' => __( 'Replace the single post template', 'hs-eeat-single-post-template' ),
+							'auto'     => __( 'Inside the post content (keeps the theme\'s layout)', 'hs-eeat-single-post-template' ),
+							'manual'   => __( 'Only where I add the E-E-A-T section block', 'hs-eeat-single-post-template' ),
 						),
-						'description' => __( 'Replace the single post template uses the plugin\'s two-column layout: the post on the left, and a sticky table of contents, share buttons and related posts on the right. Inside the post content keeps your theme\'s layout and adds the parts before and after the text.', 'eeat-post-template' ),
+						'description' => __( 'Replace the single post template uses the plugin\'s two-column layout: the post on the left, and a sticky table of contents, share buttons and related posts on the right. Inside the post content keeps your theme\'s layout and adds the parts before and after the text.', 'hs-eeat-single-post-template' ),
 					),
 					'image_position'    => array(
 						'type'        => 'select',
-						'label'       => __( 'Featured image', 'eeat-post-template' ),
+						'label'       => __( 'Featured image', 'hs-eeat-single-post-template' ),
 						'default'     => 'below',
 						'options'     => array(
-							'below' => __( 'Below the title, summary and author', 'eeat-post-template' ),
-							'above' => __( 'Above the title', 'eeat-post-template' ),
-							'none'  => __( 'Don\'t show it', 'eeat-post-template' ),
+							'below' => __( 'Below the title, summary and author', 'hs-eeat-single-post-template' ),
+							'above' => __( 'Above the title', 'hs-eeat-single-post-template' ),
+							'none'  => __( 'Don\'t show it', 'hs-eeat-single-post-template' ),
 						),
-						'description' => __( 'Used by "Replace the single post template".', 'eeat-post-template' ),
+						'description' => __( 'Used by "Replace the single post template".', 'hs-eeat-single-post-template' ),
 					),
 					'show_summary'      => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Summary', 'eeat-post-template' ),
-						'description' => __( 'Show a summary under the title: the post\'s own summary, or else its excerpt.', 'eeat-post-template' ),
+						'label'       => __( 'Summary', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Show a summary under the title: the post\'s own summary, or else its excerpt.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
 					'show_byline'       => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Author and dates', 'eeat-post-template' ),
-						'description' => __( 'Show the author, their job title, the dates and who reviewed the post.', 'eeat-post-template' ),
+						'label'       => __( 'Author and dates', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Show the author, their job title, the dates and who reviewed the post.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
 					'show_reading_time' => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Reading time', 'eeat-post-template' ),
-						'description' => __( 'Show an estimated reading time next to the dates.', 'eeat-post-template' ),
+						'label'       => __( 'Reading time', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Show an estimated reading time next to the dates.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
 					'show_updated'      => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Updated date', 'eeat-post-template' ),
-						'description' => __( 'Show when the post was last updated, if that was at least a day after it was published.', 'eeat-post-template' ),
+						'label'       => __( 'Updated date', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Show when the post was last updated, if that was at least a day after it was published.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
 					'show_author_box'   => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Author box', 'eeat-post-template' ),
-						'description' => __( 'Show the author\'s bio, expertise and social icons after the post.', 'eeat-post-template' ),
+						'label'       => __( 'Author box', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Show the author\'s bio, expertise and social icons after the post.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
 					'accent_color'      => array(
 						'type'    => 'color',
-						'label'   => __( 'Accent colour', 'eeat-post-template' ),
+						'label'   => __( 'Accent colour', 'hs-eeat-single-post-template' ),
 						'default' => '#1d4ed8',
 					),
 				),
 			),
 			'sidebar'  => array(
-				'title'       => __( 'Sidebar', 'eeat-post-template' ),
-				'description' => __( 'The right-hand column of the single post template. On small screens the table of contents moves to the top of the post and the rest below it. With "Inside the post content", these show before and after the text instead.', 'eeat-post-template' ),
+				'title'       => __( 'Sidebar', 'hs-eeat-single-post-template' ),
+				'description' => __( 'The right-hand column of the single post template. On small screens the table of contents moves to the top of the post and the rest below it. With "Inside the post content", these show before and after the text instead.', 'hs-eeat-single-post-template' ),
 				'fields'      => array(
 					'show_toc'      => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Table of contents', 'eeat-post-template' ),
-						'description' => __( 'Built from the headings in the post. It stays in view while readers scroll.', 'eeat-post-template' ),
+						'label'       => __( 'Table of contents', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Built from the headings in the post. It stays in view while readers scroll.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
 					'toc_levels'    => array(
 						'type'    => 'select',
-						'label'   => __( 'Headings in the table of contents', 'eeat-post-template' ),
+						'label'   => __( 'Headings in the table of contents', 'hs-eeat-single-post-template' ),
 						'default' => '3',
 						'options' => array(
-							'2' => __( 'Main headings (H2)', 'eeat-post-template' ),
-							'3' => __( 'Main headings and subheadings (H2 and H3)', 'eeat-post-template' ),
+							'2' => __( 'Main headings (H2)', 'hs-eeat-single-post-template' ),
+							'3' => __( 'Main headings and subheadings (H2 and H3)', 'hs-eeat-single-post-template' ),
 						),
 					),
 					'toc_min'       => array(
 						'type'        => 'number',
-						'label'       => __( 'Minimum headings', 'eeat-post-template' ),
-						'description' => __( 'Posts with fewer headings get no table of contents.', 'eeat-post-template' ),
+						'label'       => __( 'Minimum headings', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Posts with fewer headings get no table of contents.', 'hs-eeat-single-post-template' ),
 						'default'     => 2,
 						'min'         => 1,
 						'max'         => 10,
 					),
 					'show_share'    => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Share buttons', 'eeat-post-template' ),
-						'description' => __( 'X, LinkedIn, Facebook, WhatsApp, email and copy link. Plain links: no tracking scripts.', 'eeat-post-template' ),
+						'label'       => __( 'Share buttons', 'hs-eeat-single-post-template' ),
+						'description' => __( 'X, LinkedIn, Facebook, WhatsApp, email and copy link. Plain links: no tracking scripts.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
 					'show_related'  => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Related posts', 'eeat-post-template' ),
-						'description' => __( 'Recent posts from the same categories.', 'eeat-post-template' ),
+						'label'       => __( 'Related posts', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Recent posts from the same categories.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
 					'related_count' => array(
 						'type'    => 'number',
-						'label'   => __( 'Number of related posts', 'eeat-post-template' ),
+						'label'   => __( 'Number of related posts', 'hs-eeat-single-post-template' ),
 						'default' => 3,
 						'min'     => 1,
 						'max'     => 8,
@@ -159,67 +159,67 @@ class Settings extends Api {
 				),
 			),
 			'trust'    => array(
-				'title'       => __( 'Trust', 'eeat-post-template' ),
-				'description' => __( 'Site-wide details that tell readers how you work.', 'eeat-post-template' ),
+				'title'       => __( 'Trust', 'hs-eeat-single-post-template' ),
+				'description' => __( 'Site-wide details that tell readers how you work.', 'hs-eeat-single-post-template' ),
 				'fields'      => array(
 					'editorial_url'      => array(
 						'type'        => 'url',
-						'label'       => __( 'Editorial policy page', 'eeat-post-template' ),
-						'description' => __( 'Link to a page that explains how you research, write and update posts. Leave empty to hide the link.', 'eeat-post-template' ),
+						'label'       => __( 'Editorial policy page', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Link to a page that explains how you research, write and update posts. Leave empty to hide the link.', 'hs-eeat-single-post-template' ),
 						'default'     => '',
 						'placeholder' => 'https://',
 					),
 					'editorial_label'    => array(
 						'type'    => 'text',
-						'label'   => __( 'Editorial policy link text', 'eeat-post-template' ),
-						'default' => __( 'How we write and review posts', 'eeat-post-template' ),
+						'label'   => __( 'Editorial policy link text', 'hs-eeat-single-post-template' ),
+						'default' => __( 'How we write and review posts', 'hs-eeat-single-post-template' ),
 					),
 					'default_disclosure' => array(
 						'type'        => 'textarea',
-						'label'       => __( 'Default disclosure', 'eeat-post-template' ),
-						'description' => __( 'Shown on every post that has no disclosure of its own, for example an affiliate notice. Leave empty to show none.', 'eeat-post-template' ),
+						'label'       => __( 'Default disclosure', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Shown on every post that has no disclosure of its own, for example an affiliate notice. Leave empty to show none.', 'hs-eeat-single-post-template' ),
 						'default'     => '',
 					),
 				),
 			),
 			'schema'   => array(
-				'title'       => __( 'Schema', 'eeat-post-template' ),
-				'description' => __( 'Structured data (JSON-LD) that tells search engines who wrote the post: BlogPosting, Person and, when the post has an FAQ, FAQPage.', 'eeat-post-template' ),
+				'title'       => __( 'Schema', 'hs-eeat-single-post-template' ),
+				'description' => __( 'Structured data (JSON-LD) that tells search engines who wrote the post: BlogPosting, Person and, when the post has an FAQ, FAQPage.', 'hs-eeat-single-post-template' ),
 				'fields'      => array(
 					'schema'         => array(
 						'type'    => 'select',
-						'label'   => __( 'Output schema', 'eeat-post-template' ),
+						'label'   => __( 'Output schema', 'hs-eeat-single-post-template' ),
 						'default' => 'auto',
 						'options' => array(
-							'auto' => __( 'Automatic: skip when an SEO plugin already adds schema', 'eeat-post-template' ),
-							'on'   => __( 'Always', 'eeat-post-template' ),
-							'off'  => __( 'Never', 'eeat-post-template' ),
+							'auto' => __( 'Automatic: skip when an SEO plugin already adds schema', 'hs-eeat-single-post-template' ),
+							'on'   => __( 'Always', 'hs-eeat-single-post-template' ),
+							'off'  => __( 'Never', 'hs-eeat-single-post-template' ),
 						),
 					),
 					'publisher_type' => array(
 						'type'    => 'select',
-						'label'   => __( 'Publisher', 'eeat-post-template' ),
+						'label'   => __( 'Publisher', 'hs-eeat-single-post-template' ),
 						'default' => 'Organization',
 						'options' => array(
-							'Organization' => __( 'A business or organisation', 'eeat-post-template' ),
-							'Person'       => __( 'A person', 'eeat-post-template' ),
+							'Organization' => __( 'A business or organisation', 'hs-eeat-single-post-template' ),
+							'Person'       => __( 'A person', 'hs-eeat-single-post-template' ),
 						),
 					),
 					'publisher_name' => array(
 						'type'        => 'text',
-						'label'       => __( 'Publisher name', 'eeat-post-template' ),
-						'description' => __( 'Leave empty to use the site title. The site icon is used as the logo.', 'eeat-post-template' ),
+						'label'       => __( 'Publisher name', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Leave empty to use the site title. The site icon is used as the logo.', 'hs-eeat-single-post-template' ),
 						'default'     => '',
 					),
 				),
 			),
 			'advanced' => array(
-				'title'  => __( 'Advanced', 'eeat-post-template' ),
+				'title'  => __( 'Advanced', 'hs-eeat-single-post-template' ),
 				'fields' => array(
 					'delete_data' => array(
 						'type'        => 'checkbox',
-						'label'       => __( 'Delete data on uninstall', 'eeat-post-template' ),
-						'description' => __( 'When the plugin is deleted, also delete its settings, the E-E-A-T details of every post and the author profile fields.', 'eeat-post-template' ),
+						'label'       => __( 'Delete data on uninstall', 'hs-eeat-single-post-template' ),
+						'description' => __( 'When the plugin is deleted, also delete its settings, the E-E-A-T details of every post and the author profile fields.', 'hs-eeat-single-post-template' ),
 						'default'     => 0,
 					),
 				),
@@ -270,8 +270,8 @@ class Settings extends Api {
 	 */
 	public function add_page() {
 		add_options_page(
-			__( 'EEAT Post Template', 'eeat-post-template' ),
-			__( 'EEAT Post Template', 'eeat-post-template' ),
+			__( 'HS EEAT Single Post Template', 'hs-eeat-single-post-template' ),
+			__( 'HS EEAT Single Post Template', 'hs-eeat-single-post-template' ),
 			'manage_options',
 			self::PAGE,
 			array( $this, 'render_page' )
@@ -533,7 +533,7 @@ class Settings extends Api {
 		}
 
 		if ( ! empty( $field['vars'] ) ) {
-			echo '<p class="description">' . esc_html__( 'You can use:', 'eeat-post-template' ) . ' <code>' . implode( '</code> <code>', array_map( 'esc_html', $field['vars'] ) ) . '</code></p>';
+			echo '<p class="description">' . esc_html__( 'You can use:', 'hs-eeat-single-post-template' ) . ' <code>' . implode( '</code> <code>', array_map( 'esc_html', $field['vars'] ) ) . '</code></p>';
 		}
 	}
 }

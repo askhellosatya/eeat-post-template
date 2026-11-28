@@ -5,7 +5,7 @@
  * In the sidebar it is a sticky list; in the post column (small screens, or
  * "Inside the post content") it folds into a "Contents" toggle.
  *
- * Override: copy to <theme>/eeat-post-template/parts/toc.php.
+ * Override: copy to <theme>/hs-eeat-single-post-template/parts/toc.php.
  *
  * @package HelloSatya\EEATPostTemplate
  *
@@ -18,8 +18,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$eeat_pt_label = __( 'Table of contents', 'eeat-post-template' );
-$eeat_pt_title = __( 'On this page', 'eeat-post-template' );
+$eeat_pt_label = __( 'Table of contents', 'hs-eeat-single-post-template' );
+$eeat_pt_title = __( 'On this page', 'hs-eeat-single-post-template' );
 
 ob_start();
 ?>

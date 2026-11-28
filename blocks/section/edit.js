@@ -11,54 +11,75 @@ import ServerSideRender from '@wordpress/server-side-render';
 import metadata from './block.json';
 
 const PARTS = [
-	{ value: 'all', label: __( 'Everything', 'eeat-post-template' ) },
+	{ value: 'all', label: __( 'Everything', 'hs-eeat-single-post-template' ) },
 	{
 		value: 'header',
 		label: __(
 			'Header: title, summary, author and featured image',
-			'eeat-post-template'
+			'hs-eeat-single-post-template'
 		),
 	},
 	{
 		value: 'top',
 		label: __(
 			'Before the content: summary, author, contents, disclosure',
-			'eeat-post-template'
+			'hs-eeat-single-post-template'
 		),
 	},
 	{
 		value: 'after-content',
 		label: __(
 			'After the content: FAQ, sources, author box',
-			'eeat-post-template'
+			'hs-eeat-single-post-template'
 		),
 	},
 	{
 		value: 'bottom',
 		label: __(
 			'After the content, with share buttons and related posts',
-			'eeat-post-template'
+			'hs-eeat-single-post-template'
 		),
 	},
 	{
 		value: 'sidebar',
 		label: __(
 			'Sidebar: contents, share buttons, related posts',
-			'eeat-post-template'
+			'hs-eeat-single-post-template'
 		),
 	},
-	{ value: 'summary', label: __( 'Summary', 'eeat-post-template' ) },
+	{
+		value: 'summary',
+		label: __( 'Summary', 'hs-eeat-single-post-template' ),
+	},
 	{
 		value: 'byline',
-		label: __( 'Author and dates', 'eeat-post-template' ),
+		label: __( 'Author and dates', 'hs-eeat-single-post-template' ),
 	},
-	{ value: 'toc', label: __( 'Table of contents', 'eeat-post-template' ) },
-	{ value: 'disclosure', label: __( 'Disclosure', 'eeat-post-template' ) },
-	{ value: 'faq', label: __( 'FAQ', 'eeat-post-template' ) },
-	{ value: 'sources', label: __( 'Sources', 'eeat-post-template' ) },
-	{ value: 'author', label: __( 'Author box', 'eeat-post-template' ) },
-	{ value: 'share', label: __( 'Share buttons', 'eeat-post-template' ) },
-	{ value: 'related', label: __( 'Related posts', 'eeat-post-template' ) },
+	{
+		value: 'toc',
+		label: __( 'Table of contents', 'hs-eeat-single-post-template' ),
+	},
+	{
+		value: 'disclosure',
+		label: __( 'Disclosure', 'hs-eeat-single-post-template' ),
+	},
+	{ value: 'faq', label: __( 'FAQ', 'hs-eeat-single-post-template' ) },
+	{
+		value: 'sources',
+		label: __( 'Sources', 'hs-eeat-single-post-template' ),
+	},
+	{
+		value: 'author',
+		label: __( 'Author box', 'hs-eeat-single-post-template' ),
+	},
+	{
+		value: 'share',
+		label: __( 'Share buttons', 'hs-eeat-single-post-template' ),
+	},
+	{
+		value: 'related',
+		label: __( 'Related posts', 'hs-eeat-single-post-template' ),
+	},
 ];
 
 export default function Edit( { attributes, setAttributes, context } ) {
@@ -69,9 +90,11 @@ export default function Edit( { attributes, setAttributes, context } ) {
 	return (
 		<div { ...useBlockProps() }>
 			<InspectorControls>
-				<PanelBody title={ __( 'Settings', 'eeat-post-template' ) }>
+				<PanelBody
+					title={ __( 'Settings', 'hs-eeat-single-post-template' ) }
+				>
 					<SelectControl
-						label={ __( 'Show', 'eeat-post-template' ) }
+						label={ __( 'Show', 'hs-eeat-single-post-template' ) }
 						value={ part }
 						options={ PARTS }
 						onChange={ ( value ) =>
@@ -90,7 +113,10 @@ export default function Edit( { attributes, setAttributes, context } ) {
 			) : (
 				<Placeholder
 					icon="id-alt"
-					label={ __( 'E-E-A-T section', 'eeat-post-template' ) }
+					label={ __(
+						'E-E-A-T section',
+						'hs-eeat-single-post-template'
+					) }
 					instructions={ current ? current.label : '' }
 				/>
 			) }

@@ -48,34 +48,34 @@ class AuthorFields extends Api {
 		}
 		wp_nonce_field( self::NONCE, self::NONCE );
 		?>
-		<h2><?php esc_html_e( 'Author expertise (E-E-A-T)', 'eeat-post-template' ); ?></h2>
-		<p><?php esc_html_e( 'Shown in the byline and the author box of your posts, and in the schema search engines read. Your bio is the Biographical Info field above.', 'eeat-post-template' ); ?></p>
+		<h2><?php esc_html_e( 'Author expertise (E-E-A-T)', 'hs-eeat-single-post-template' ); ?></h2>
+		<p><?php esc_html_e( 'Shown in the byline and the author box of your posts, and in the schema search engines read. Your bio is the Biographical Info field above.', 'hs-eeat-single-post-template' ); ?></p>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th><label for="eeat-pt-job-title"><?php esc_html_e( 'Job title', 'eeat-post-template' ); ?></label></th>
+				<th><label for="eeat-pt-job-title"><?php esc_html_e( 'Job title', 'hs-eeat-single-post-template' ); ?></label></th>
 				<td>
-					<input type="text" id="eeat-pt-job-title" name="eeat_pt_job_title" class="regular-text" value="<?php echo esc_attr( (string) get_user_meta( $user->ID, Data::USER_JOB_TITLE, true ) ); ?>" placeholder="<?php esc_attr_e( 'Founder and WordPress developer', 'eeat-post-template' ); ?>">
+					<input type="text" id="eeat-pt-job-title" name="eeat_pt_job_title" class="regular-text" value="<?php echo esc_attr( (string) get_user_meta( $user->ID, Data::USER_JOB_TITLE, true ) ); ?>" placeholder="<?php esc_attr_e( 'Founder and WordPress developer', 'hs-eeat-single-post-template' ); ?>">
 				</td>
 			</tr>
 			<tr>
-				<th><label for="eeat-pt-credentials"><?php esc_html_e( 'Credentials', 'eeat-post-template' ); ?></label></th>
+				<th><label for="eeat-pt-credentials"><?php esc_html_e( 'Credentials', 'hs-eeat-single-post-template' ); ?></label></th>
 				<td>
 					<input type="text" id="eeat-pt-credentials" name="eeat_pt_credentials" class="large-text" value="<?php echo esc_attr( (string) get_user_meta( $user->ID, Data::USER_CREDENTIALS, true ) ); ?>">
-					<p class="description"><?php esc_html_e( 'One line on what qualifies you, e.g. "WordPress core contributor, 10 years building sites".', 'eeat-post-template' ); ?></p>
+					<p class="description"><?php esc_html_e( 'One line on what qualifies you, e.g. "WordPress core contributor, 10 years building sites".', 'hs-eeat-single-post-template' ); ?></p>
 				</td>
 			</tr>
 			<tr>
-				<th><label for="eeat-pt-expertise"><?php esc_html_e( 'Expertise', 'eeat-post-template' ); ?></label></th>
+				<th><label for="eeat-pt-expertise"><?php esc_html_e( 'Expertise', 'hs-eeat-single-post-template' ); ?></label></th>
 				<td>
 					<input type="text" id="eeat-pt-expertise" name="eeat_pt_expertise" class="large-text" value="<?php echo esc_attr( (string) get_user_meta( $user->ID, Data::USER_EXPERTISE, true ) ); ?>">
-					<p class="description"><?php esc_html_e( 'Topics you know well, separated by commas.', 'eeat-post-template' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Topics you know well, separated by commas.', 'hs-eeat-single-post-template' ); ?></p>
 				</td>
 			</tr>
 			<tr>
-				<th><label for="eeat-pt-profiles"><?php esc_html_e( 'Profile links', 'eeat-post-template' ); ?></label></th>
+				<th><label for="eeat-pt-profiles"><?php esc_html_e( 'Profile links', 'hs-eeat-single-post-template' ); ?></label></th>
 				<td>
 					<textarea id="eeat-pt-profiles" name="eeat_pt_profiles" rows="4" class="large-text code"><?php echo esc_textarea( (string) get_user_meta( $user->ID, Data::USER_PROFILES, true ) ); ?></textarea>
-					<p class="description"><?php esc_html_e( 'One link per line: LinkedIn, GitHub, WordPress.org, X and so on.', 'eeat-post-template' ); ?></p>
+					<p class="description"><?php esc_html_e( 'One link per line: LinkedIn, GitHub, WordPress.org, X and so on.', 'hs-eeat-single-post-template' ); ?></p>
 				</td>
 			</tr>
 		</table>
