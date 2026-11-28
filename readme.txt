@@ -52,3 +52,7 @@ This plugin does not connect to any external service.
 
 == Changelog ==
 
+= 1.0.0 =
+
+* Initial release.
+
