@@ -8,8 +8,8 @@
 namespace HelloSatya\EEATPostTemplate\Tests\Integration;
 
 use HelloSatya\EEATPostTemplate\Api;
+use HelloSatya\EEATPostTemplate\Data;
 use HelloSatya\EEATPostTemplate\Installer;
-use HelloSatya\EEATPostTemplate\PostTypes\Example;
 
 /**
  * Uninstall.
@@ -17,35 +17,43 @@ use HelloSatya\EEATPostTemplate\PostTypes\Example;
 class UninstallTest extends \WP_UnitTestCase {
 
 	/**
-	 * Every status an item can be left in, including the two 'any' skips.
+	 * A post with E-E-A-T details.
+	 *
+	 * @var int
 	 */
-	const STATUSES = array( 'publish', 'draft', 'trash', 'auto-draft' );
+	private $post_id;
 
 	/**
-	 * Activate, and create one item per status, one of them in a category.
+	 * An author with profile fields.
+	 *
+	 * @var int
+	 */
+	private $user_id;
+
+	/**
+	 * Activate, and save E-E-A-T details on a post and a user.
 	 */
 	public function set_up() {
 		parent::set_up();
 		Installer::activate();
 
-		foreach ( self::STATUSES as $status ) {
-			$item = self::factory()->post->create(
-				array(
-					'post_type'   => Example::NAME,
-					'post_status' => $status,
-				)
-			);
-		}
-		wp_set_object_terms( $item, 'News', Example::TAXONOMY );
+		$this->user_id = self::factory()->user->create( array( 'role' => 'author' ) );
+		$this->post_id = self::factory()->post->create( array( 'post_author' => $this->user_id ) );
+		update_post_meta( $this->post_id, Data::META_ANSWER, 'Yes.' );
+		update_user_meta( $this->user_id, Data::USER_JOB_TITLE, 'Editor' );
 	}
 
 	/**
 	 * Run uninstall.php for the current site. The file can be loaded only
-	 * once (it declares a function), so later tests call that function.
+	 * once (it declares functions), so later tests call them.
 	 */
 	private function uninstall() {
 		if ( function_exists( 'eeat_pt_uninstall_site' ) ) {
 			eeat_pt_uninstall_site();
+			$settings = get_option( Api::OPTION );
+			if ( false === $settings ) {
+				eeat_pt_uninstall_users();
+			}
 			return;
 		}
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -54,28 +62,12 @@ class UninstallTest extends \WP_UnitTestCase {
 		require dirname( __DIR__, 2 ) . '/uninstall.php';
 	}
 
-	/**
-	 * IDs of the items left, in any status.
-	 *
-	 * @return int[]
-	 */
-	private function items() {
-		return get_posts(
-			array(
-				'post_type'   => Example::NAME,
-				'post_status' => self::STATUSES,
-				'numberposts' => -1,
-				'fields'      => 'ids',
-			)
-		);
-	}
-
 	public function test_data_is_kept_unless_the_user_asked_to_delete_it() {
 		$this->uninstall();
 
-		$this->assertCount( 4, $this->items() );
+		$this->assertSame( 'Yes.', get_post_meta( $this->post_id, Data::META_ANSWER, true ) );
+		$this->assertSame( 'Editor', get_user_meta( $this->user_id, Data::USER_JOB_TITLE, true ) );
 		$this->assertIsArray( get_option( Api::OPTION ) );
-		$this->assertCount( 1, get_terms( array( 'taxonomy' => Example::TAXONOMY, 'hide_empty' => false ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing -- Short.
 	}
 
 	public function test_everything_is_deleted_when_the_user_asked() {
@@ -83,8 +75,8 @@ class UninstallTest extends \WP_UnitTestCase {
 
 		$this->uninstall();
 
-		$this->assertSame( array(), $this->items(), 'Items in every status, including trash and auto-drafts.' );
-		$this->assertSame( array(), get_terms( array( 'taxonomy' => Example::TAXONOMY, 'hide_empty' => false ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing -- Short.
+		$this->assertSame( '', get_post_meta( $this->post_id, Data::META_ANSWER, true ) );
+		$this->assertSame( '', get_user_meta( $this->user_id, Data::USER_JOB_TITLE, true ) );
 		$this->assertFalse( get_option( Api::OPTION ) );
 	}
 }

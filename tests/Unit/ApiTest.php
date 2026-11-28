@@ -34,10 +34,10 @@ class ApiTest extends TestCase {
 
 	public function test_get_setting_falls_back_to_defaults() {
 		Functions\when( 'apply_filters' )->returnArg( 2 );
-		Functions\when( 'get_option' )->justReturn( array( 'layout' => 'list' ) );
+		Functions\when( 'get_option' )->justReturn( array( 'placement' => 'manual' ) );
 
-		$this->assertSame( 'list', Api::get_setting( 'layout' ) ); // Saved value.
-		$this->assertSame( 6, Api::get_setting( 'items_per_page' ) ); // Default.
+		$this->assertSame( 'manual', Api::get_setting( 'placement' ) ); // Saved value.
+		$this->assertSame( 1, Api::get_setting( 'show_byline' ) ); // Default.
 		$this->assertSame( 'none', Api::get_setting( 'missing', 'none' ) ); // Unknown key.
 	}
 

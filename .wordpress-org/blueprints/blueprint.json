@@ -2,10 +2,10 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "EEAT Post Template demo",
-		"description": "Installs the latest release with sample items and a demo page.",
-		"author": "wpgenius"
+		"description": "Installs the latest release with a sample post that uses the E-E-A-T layout.",
+		"author": "askhellosatya"
 	},
-	"landingPage": "/plugin-demo/",
+	"landingPage": "/sample-eeat-post/",
 	"preferredVersions": {
 		"php": "8.3",
 		"wp": "latest"
@@ -34,7 +34,7 @@
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require_once '/wordpress/wp-load.php'; for ( $i = 1; $i <= 8; $i++ ) { wp_insert_post( array( 'post_type' => 'eeat_pt_item', 'post_status' => 'publish', 'post_title' => 'Sample item ' . $i, 'post_excerpt' => 'A short description of sample item ' . $i . '.', 'post_content' => 'Content of sample item ' . $i . '.' ) ); } wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'plugin-demo', 'post_title' => 'Plugin demo', 'post_content' => \"<!-- wp:paragraph --><p>The <code>[[eeat_pt_items]]</code> shortcode, with a Load more button that reads a REST API route:</p><!-- /wp:paragraph -->\\n<!-- wp:shortcode -->[eeat_pt_items per_page=\\\"3\\\"]<!-- /wp:shortcode -->\\n<!-- wp:paragraph --><p>The Latest items block:</p><!-- /wp:paragraph -->\\n<!-- wp:eeat-post-template/example {\\\"count\\\":4} /-->\\n<!-- wp:paragraph --><p>The Items with live filter block (Interactivity API): type to filter.</p><!-- /wp:paragraph -->\\n<!-- wp:eeat-post-template/interactive /-->\\n<!-- wp:paragraph --><p>Settings: Settings → EEAT Post Template. Items: Items in the admin menu.</p><!-- /wp:paragraph -->\" ) ); flush_rewrite_rules();"
+			"code": "<?php require_once '/wordpress/wp-load.php';\n$user = get_user_by( 'login', 'admin' );\nwp_update_user( array( 'ID' => $user->ID, 'display_name' => 'Asha Rao', 'description' => 'Asha has built WordPress sites for agencies and small businesses for ten years, and writes about hosting and performance.' ) );\nupdate_user_meta( $user->ID, 'eeat_pt_job_title', 'WordPress developer' );\nupdate_user_meta( $user->ID, 'eeat_pt_credentials', 'WordPress core contributor, 10 years building sites' );\nupdate_user_meta( $user->ID, 'eeat_pt_expertise', 'WordPress, Hosting, Performance' );\nupdate_user_meta( $user->ID, 'eeat_pt_profiles', \"https://github.com/\\nhttps://profiles.wordpress.org/\" );\n$id = wp_insert_post( array( 'post_status' => 'publish', 'post_author' => $user->ID, 'post_name' => 'sample-eeat-post', 'post_title' => 'How to choose WordPress hosting', 'post_content' => \"<!-- wp:paragraph --><p>Picking hosting comes down to three things: speed, support and price. This post walks through each one.</p><!-- /wp:paragraph -->\\n<!-- wp:heading --><h2 class=\\\"wp-block-heading\\\">Speed</h2><!-- /wp:heading -->\\n<!-- wp:paragraph --><p>Look for servers close to your visitors and built-in caching.</p><!-- /wp:paragraph -->\" ) );\nupdate_post_meta( $id, '_eeat_pt_quick_answer', 'Choose a host with servers near your visitors, real human support and a price you can keep paying. Managed WordPress hosting is the easiest start.' );\nupdate_post_meta( $id, '_eeat_pt_disclosure', 'This post has no sponsors. We pay for every host we test.' );\nupdate_post_meta( $id, '_eeat_pt_sources', \"WordPress hosting requirements | https://wordpress.org/about/requirements/\" );\nupdate_post_meta( $id, '_eeat_pt_faq', array( array( 'q' => 'Is cheap hosting good enough?', 'a' => 'For a small blog, often yes. Watch the renewal price and the support.' ), array( 'q' => 'Do I need managed hosting?', 'a' => 'Not always, but it saves time on updates, backups and security.' ) ) );\nflush_rewrite_rules();\n"
 		}
 	]
 }

@@ -9,15 +9,15 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T17:26:39+00:00\n"
+"POT-Creation-Date: 2026-11-28T18:00:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eeat-post-template\n"
 
 #. Plugin Name of the plugin
 #: eeat-post-template.php
-#: src/Admin/Settings.php:140
-#: src/Admin/Settings.php:141
+#: src/Admin/Settings.php:208
+#: src/Admin/Settings.php:209
 msgid "EEAT Post Template"
 msgstr ""
 
@@ -41,195 +41,416 @@ msgstr ""
 msgid "https://hellosatya.com"
 msgstr ""
 
-#: build/interactive/render.php:53
-#: templates/items-list.php:23
-msgid "No items yet."
-msgstr ""
-
-#: build/interactive/render.php:56
-msgid "Filter items"
-msgstr ""
-
-#: build/interactive/render.php:57
-msgid "Type to filter…"
-msgstr ""
-
-#: build/interactive/render.php:72
-msgid "No items match."
-msgstr ""
-
-#: src/Admin/Admin.php:56
-#: build/example/index.js:1
-#: build/interactive/index.js:1
+#: src/Admin/Admin.php:60
+#: build/section/index.js:1
 msgid "Settings"
 msgstr ""
 
+#: src/Admin/AuthorFields.php:51
+msgid "Author expertise (E-E-A-T)"
+msgstr ""
+
+#: src/Admin/AuthorFields.php:52
+msgid "Shown in the byline and the author box of your posts, and in the schema search engines read. Your bio is the Biographical Info field above."
+msgstr ""
+
+#: src/Admin/AuthorFields.php:55
+msgid "Job title"
+msgstr ""
+
+#: src/Admin/AuthorFields.php:57
+msgid "Founder and WordPress developer"
+msgstr ""
+
+#: src/Admin/AuthorFields.php:61
+msgid "Credentials"
+msgstr ""
+
+#: src/Admin/AuthorFields.php:64
+msgid "One line on what qualifies you, e.g. \"WordPress core contributor, 10 years building sites\"."
+msgstr ""
+
+#: src/Admin/AuthorFields.php:68
+msgid "Expertise"
+msgstr ""
+
+#: src/Admin/AuthorFields.php:71
+msgid "Topics you know well, separated by commas."
+msgstr ""
+
+#: src/Admin/AuthorFields.php:75
+msgid "Profile links"
+msgstr ""
+
+#: src/Admin/AuthorFields.php:78
+msgid "One link per line: LinkedIn, GitHub, WordPress.org, X and so on."
+msgstr ""
+
+#: src/Admin/PostFields.php:51
+msgid "E-E-A-T details"
+msgstr ""
+
+#: src/Admin/PostFields.php:79
+msgid "These details show readers and search engines who wrote this post and why it can be trusted. Leave a field empty to hide that part."
+msgstr ""
+
+#: src/Admin/PostFields.php:83
+#: templates/parts/answer.php:14
+#: build/section/index.js:1
+msgid "Quick answer"
+msgstr ""
+
+#: src/Admin/PostFields.php:85
+msgid "Two or three sentences that answer the post's main question. Shown in a box at the top."
+msgstr ""
+
+#: src/Admin/PostFields.php:89
+#: templates/parts/disclosure.php:14
+#: build/section/index.js:1
+msgid "Disclosure"
+msgstr ""
+
+#: src/Admin/PostFields.php:94
+msgid "Sponsorships, affiliate links or anything you received for free. Leave empty to use the default disclosure from the settings."
+msgstr ""
+
+#: src/Admin/PostFields.php:95
+msgid "Sponsorships, affiliate links or anything you received for free."
+msgstr ""
+
+#: src/Admin/PostFields.php:101
+#: templates/parts/faq.php:17
+msgid "Frequently asked questions"
+msgstr ""
+
+#: src/Admin/PostFields.php:110
+msgid "Add a question"
+msgstr ""
+
+#: src/Admin/PostFields.php:114
+#: templates/parts/sources.php:17
+#: build/section/index.js:1
+msgid "Sources"
+msgstr ""
+
+#: src/Admin/PostFields.php:115
+msgid "WordPress Developer Resources | https://developer.wordpress.org/"
+msgstr ""
+
+#: src/Admin/PostFields.php:116
+msgid "One per line: a title, a | sign and the link, or just the link."
+msgstr ""
+
+#: src/Admin/PostFields.php:120
+msgid "Reviewed by"
+msgstr ""
+
+#: src/Admin/PostFields.php:127
+msgid "Nobody"
+msgstr ""
+
+#: src/Admin/PostFields.php:133
+msgid "An expert who checked the facts. Shown in the byline."
+msgstr ""
+
+#: src/Admin/PostFields.php:139
+msgid "Use the theme's normal layout for this post"
+msgstr ""
+
+#: src/Admin/PostFields.php:156
+msgid "Question"
+msgstr ""
+
+#: src/Admin/PostFields.php:157
+msgid "Answer"
+msgstr ""
+
+#: src/Admin/PostFields.php:158
+msgid "Remove"
+msgstr ""
+
 #: src/Admin/Settings.php:51
-msgid "General"
+msgid "Post layout"
 msgstr ""
 
 #: src/Admin/Settings.php:52
-msgid "How items are listed by the shortcode and the block."
+msgid "Where the E-E-A-T parts appear on single posts, and which ones show."
 msgstr ""
 
 #: src/Admin/Settings.php:56
-msgid "Items per page"
+msgid "Placement"
+msgstr ""
+
+#: src/Admin/Settings.php:59
+msgid "Inside the post content (works with every theme)"
+msgstr ""
+
+#: src/Admin/Settings.php:60
+msgid "Replace the single post template"
+msgstr ""
+
+#: src/Admin/Settings.php:61
+msgid "Only where I add the E-E-A-T section block"
 msgstr ""
 
 #: src/Admin/Settings.php:63
-#: build/example/index.js:1
-msgid "Layout"
-msgstr ""
-
-#: src/Admin/Settings.php:66
-#: build/example/index.js:1
-msgid "Grid"
+msgid "Inside the post content keeps your theme's layout and adds the byline, quick answer and disclosure above the text, and the FAQ, sources and author box below it. Replace the single post template uses the plugin's own clean layout instead."
 msgstr ""
 
 #: src/Admin/Settings.php:67
-#: build/example/index.js:1
-msgid "List"
+msgid "Author byline"
 msgstr ""
 
-#: src/Admin/Settings.php:72
+#: src/Admin/Settings.php:68
+msgid "Show the author, their job title, the dates and who reviewed the post."
+msgstr ""
+
+#: src/Admin/Settings.php:73
+msgid "Reading time"
+msgstr ""
+
+#: src/Admin/Settings.php:74
+msgid "Show an estimated reading time in the byline."
+msgstr ""
+
+#: src/Admin/Settings.php:79
+msgid "Updated date"
+msgstr ""
+
+#: src/Admin/Settings.php:80
+msgid "Show when the post was last updated, if that was at least a day after it was published."
+msgstr ""
+
+#: src/Admin/Settings.php:85
+#: build/section/index.js:1
+msgid "Author box"
+msgstr ""
+
+#: src/Admin/Settings.php:86
+msgid "Show the author's bio, expertise and profile links after the post."
+msgstr ""
+
+#: src/Admin/Settings.php:91
 msgid "Accent colour"
 msgstr ""
 
-#: src/Admin/Settings.php:77
-msgid "Load more button"
+#: src/Admin/Settings.php:97
+msgid "Trust"
 msgstr ""
 
-#: src/Admin/Settings.php:78
-msgid "Show a button that loads the next page without reloading (REST API)."
+#: src/Admin/Settings.php:98
+msgid "Site-wide details that tell readers how you work."
 msgstr ""
 
-#: src/Admin/Settings.php:84
+#: src/Admin/Settings.php:102
+msgid "Editorial policy page"
+msgstr ""
+
+#: src/Admin/Settings.php:103
+msgid "Link to a page that explains how you research, write and update posts. Leave empty to hide the link."
+msgstr ""
+
+#: src/Admin/Settings.php:109
+msgid "Editorial policy link text"
+msgstr ""
+
+#: src/Admin/Settings.php:110
+msgid "How we write and review posts"
+msgstr ""
+
+#: src/Admin/Settings.php:114
+msgid "Default disclosure"
+msgstr ""
+
+#: src/Admin/Settings.php:115
+msgid "Shown on every post that has no disclosure of its own, for example an affiliate notice. Leave empty to show none."
+msgstr ""
+
+#: src/Admin/Settings.php:121
+msgid "Schema"
+msgstr ""
+
+#: src/Admin/Settings.php:122
+msgid "Structured data (JSON-LD) that tells search engines who wrote the post: BlogPosting, Person and, when the post has an FAQ, FAQPage."
+msgstr ""
+
+#: src/Admin/Settings.php:126
+msgid "Output schema"
+msgstr ""
+
+#: src/Admin/Settings.php:129
+msgid "Automatic: skip when an SEO plugin already adds schema"
+msgstr ""
+
+#: src/Admin/Settings.php:130
+msgid "Always"
+msgstr ""
+
+#: src/Admin/Settings.php:131
+msgid "Never"
+msgstr ""
+
+#: src/Admin/Settings.php:136
+msgid "Publisher"
+msgstr ""
+
+#: src/Admin/Settings.php:139
+msgid "A business or organisation"
+msgstr ""
+
+#: src/Admin/Settings.php:140
+msgid "A person"
+msgstr ""
+
+#: src/Admin/Settings.php:145
+msgid "Publisher name"
+msgstr ""
+
+#: src/Admin/Settings.php:146
+msgid "Leave empty to use the site title. The site icon is used as the logo."
+msgstr ""
+
+#: src/Admin/Settings.php:152
 msgid "Advanced"
 msgstr ""
 
-#: src/Admin/Settings.php:88
+#: src/Admin/Settings.php:156
 msgid "Delete data on uninstall"
 msgstr ""
 
-#: src/Admin/Settings.php:89
-msgid "When the plugin is deleted, also delete its settings, items and database table."
+#: src/Admin/Settings.php:157
+msgid "When the plugin is deleted, also delete its settings, the E-E-A-T details of every post and the author profile fields."
 msgstr ""
 
-#: src/Admin/Settings.php:403
+#: src/Admin/Settings.php:471
 msgid "You can use:"
 msgstr ""
 
-#: src/Frontend/Frontend.php:56
-msgid "Loading…"
+#: src/Blocks/Blocks.php:74
+msgid "Single post with E-E-A-T"
 msgstr ""
 
-#: src/Frontend/Frontend.php:57
-msgid "Something went wrong. Please try again."
+#: src/Blocks/Blocks.php:75
+msgid "A single post layout with the author byline, quick answer, disclosure, FAQ, sources and author box."
 msgstr ""
 
-#: src/PostTypes/Example.php:52
-msgid "Items"
+#: templates/parts/answer.php:15
+msgid "Quick answer:"
 msgstr ""
 
-#: src/PostTypes/Example.php:53
-msgid "Item"
+#: templates/parts/author.php:24
+msgid "About the author"
 msgstr ""
 
-#: src/PostTypes/Example.php:54
-msgid "Add new item"
+#: templates/parts/author.php:39
+msgid "Expertise:"
 msgstr ""
 
-#: src/PostTypes/Example.php:55
-msgid "Edit item"
+#. translators: %s: author name.
+#: templates/parts/author.php:53
+#, php-format
+msgid "More posts by %s"
 msgstr ""
 
-#: src/PostTypes/Example.php:56
-msgid "All items"
+#. translators: %s: author name, linked to their posts.
+#: templates/parts/byline.php:27
+#, php-format
+msgid "By %s"
 msgstr ""
 
-#: src/PostTypes/Example.php:57
-msgid "Search items"
+#. translators: %s: date the post was published.
+#: templates/parts/byline.php:40
+#, php-format
+msgid "Published %s"
 msgstr ""
 
-#: src/PostTypes/Example.php:58
-msgid "No items found."
+#. translators: %s: date the post was last updated.
+#: templates/parts/byline.php:50
+#, php-format
+msgid "Updated %s"
 msgstr ""
 
-#: src/PostTypes/Example.php:74
-msgid "Item categories"
+#. translators: %d: reading time in minutes.
+#: templates/parts/byline.php:62
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: name of the person who reviewed the post, with their job title.
+#: templates/parts/byline.php:82
+#, php-format
+msgid "Reviewed by %s"
 msgstr ""
 
-#: src/PostTypes/Example.php:75
-msgid "Item category"
+#: templates/parts/byline.php:89
+msgid "Editorial policy"
 msgstr ""
 
-#: src/PostTypes/Example.php:122
-msgid "Image"
+#: templates/parts/disclosure.php:15
+msgid "Disclosure:"
 msgstr ""
 
-#: src/Rest.php:66
-msgid "Page number."
+#: build/section/index.js:1
+msgid "Everything"
 msgstr ""
 
-#: src/Rest.php:72
-msgid "Items per page."
+#: build/section/index.js:1
+msgid "Before the content: byline, quick answer, disclosure"
 msgstr ""
 
-#: src/Rest.php:153
-msgid "The items rendered with templates/item.php."
+#: build/section/index.js:1
+msgid "After the content: FAQ, sources, author box"
 msgstr ""
 
-#: templates/items-list.php:40
-msgid "Load more"
+#: build/section/index.js:1
+msgid "Byline"
 msgstr ""
 
-#: build/example/index.js:1
-#: build/interactive/index.js:1
-msgid "Number of items"
+#: build/section/index.js:1
+msgid "FAQ"
 msgstr ""
 
-#: build/example/block.json
+#: build/section/index.js:1
+msgid "Show"
+msgstr ""
+
+#: build/section/index.js:1
+msgid "E-E-A-T section"
+msgstr ""
+
+#: build/section/block.json
 msgctxt "block title"
-msgid "Latest items"
+msgid "E-E-A-T section"
 msgstr ""
 
-#: build/example/block.json
+#: build/section/block.json
 msgctxt "block description"
-msgid "Shows the latest items. Rendered in PHP (render.php), so it always shows current content."
+msgid "Shows the post's E-E-A-T parts: the byline, quick answer, disclosure, FAQ, sources or author box. Use it in a single post template."
 msgstr ""
 
-#: build/example/block.json
-#: build/interactive/block.json
+#: build/section/block.json
 msgctxt "block keyword"
-msgid "items"
+msgid "eeat"
 msgstr ""
 
-#: build/example/block.json
+#: build/section/block.json
 msgctxt "block keyword"
-msgid "list"
+msgid "author"
 msgstr ""
 
-#: build/interactive/block.json
-msgctxt "block title"
-msgid "Items with live filter"
-msgstr ""
-
-#: build/interactive/block.json
-msgctxt "block description"
-msgid "Lists the latest items with a search box that filters them as you type. Uses the Interactivity API: rendered in PHP, made interactive with data-wp-* directives."
-msgstr ""
-
-#: build/interactive/block.json
+#: build/section/block.json
 msgctxt "block keyword"
-msgid "filter"
+msgid "byline"
 msgstr ""
 
-#: build/interactive/block.json
+#: build/section/block.json
 msgctxt "block keyword"
-msgid "search"
+msgid "faq"
 msgstr ""
 
-#: build/interactive/block.json
+#: build/section/block.json
 msgctxt "block keyword"
-msgid "interactivity"
+msgid "trust"
 msgstr ""

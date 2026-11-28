@@ -10,7 +10,25 @@ By [HelloSatya](https://hellosatya.com) · Satyam Vishwakarma
 ## Try it in your browser
 
 [Open it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/eeat-post-template/main/.wordpress-org/blueprints/blueprint.json):
-a temporary WordPress site with the latest release installed. Nothing is saved.
+a temporary WordPress site with the latest release and a sample post. Nothing is saved.
+
+## How it works
+
+| Where | What |
+|---|---|
+| Post screen → **E-E-A-T details** | Quick answer, disclosure, FAQ, sources, reviewer, and a switch back to the theme's layout |
+| Users → Profile → **Author expertise** | Job title, credentials, expertise, profile links |
+| Settings → **EEAT Post Template** | Placement, which parts show, editorial policy, default disclosure, schema, accent colour |
+
+Placement:
+
+- **Inside the post content** (default, any theme): `the_content` gets the byline, quick answer and disclosure before the text, and the FAQ, sources and author box after it.
+- **Replace the single post template:** classic themes use `templates/single-post.php`; block themes get the `single-eeat-post` block template (WordPress 6.7+), which goes first in the single template hierarchy.
+- **Manual:** only where the **E-E-A-T section** block is placed.
+
+Each part is a template in `templates/parts/` that a theme can override in
+`<theme>/eeat-post-template/parts/`. Filters: `eeat_pt_post_types`, `eeat_pt_post_data`,
+`eeat_pt_schema`, `eeat_pt_seo_plugin_active`, `eeat_pt_block_template`, `eeat_pt_template`.
 
 ## Requirements
 

@@ -20,15 +20,15 @@ class InstallerTest extends \WP_UnitTestCase {
 
 		Installer::activate();
 
-		$this->assertSame( 6, Api::get_setting( 'items_per_page' ) );
+		$this->assertSame( 'auto', Api::get_setting( 'placement' ) );
 	}
 
 
 	public function test_activation_keeps_existing_settings() {
-		update_option( Api::OPTION, array( 'items_per_page' => 12 ) );
+		update_option( Api::OPTION, array( 'placement' => 'manual' ) );
 
 		Installer::activate();
 
-		$this->assertSame( 12, Api::get_setting( 'items_per_page' ) );
+		$this->assertSame( 'manual', Api::get_setting( 'placement' ) );
 	}
 }
