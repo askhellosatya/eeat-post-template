@@ -218,10 +218,12 @@ class Frontend extends Api {
 			return '';
 		}
 		if ( 'sidebar' === $group ) {
-			// The table of contents and share buttons stay in view; related posts scroll away.
-			$sticky = self::render_part( 'toc', $post_id, 'sidebar' ) . self::render_part( 'share', $post_id, 'sidebar' );
-			$html   = '' !== $sticky ? '<div class="eeat-pt-sidebar__sticky">' . $sticky . '</div>' : '';
-			return $html . self::render_part( 'related', $post_id, 'sidebar' );
+			// One sticky block, so nothing slides over the parts below it. When it is
+			// taller than the screen it scrolls on its own (see frontend.css).
+			$html = self::render_part( 'toc', $post_id, 'sidebar' )
+				. self::render_part( 'share', $post_id, 'sidebar' )
+				. self::render_part( 'related', $post_id, 'sidebar' );
+			return '' !== $html ? '<div class="eeat-pt-sidebar__sticky">' . $html . '</div>' : '';
 		}
 
 		$html = '';

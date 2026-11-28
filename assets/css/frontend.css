@@ -75,8 +75,17 @@
 	}
 
 	.eeat-pt-sidebar__sticky {
+		max-height: calc(100vh - var(--eeat-pt-sticky-top) - 1.5rem);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding-inline-end: 0.5rem;
 		position: sticky;
+		scrollbar-width: thin;
 		top: var(--eeat-pt-sticky-top);
+	}
+
+	.eeat-pt-sidebar__sticky > :last-child {
+		margin-bottom: 0;
 	}
 
 	.eeat-pt-layout .eeat-pt-toc--inline {
