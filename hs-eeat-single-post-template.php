@@ -3,7 +3,7 @@
  * Plugin Name:       HS EEAT Single Post Template – Author Box, TOC & FAQ Schema
  * Plugin URI:        https://github.com/askhellosatya/hs-eeat-single-post-template
  * Description:       A clean single post template that builds reader trust: author box with credentials, sticky table of contents, FAQ, sources and E-E-A-T schema.
- * Version:           1.3.1
+ * Version:           1.3.2
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Satyam Vishwakarma
@@ -19,7 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // The release workflow keeps EEAT_PT_VERSION in sync with the Version header.
-define( 'EEAT_PT_VERSION', '1.3.1' );
+define( 'EEAT_PT_VERSION', '1.3.2' );
 define( 'EEAT_PT_FILE', __FILE__ );
 define( 'EEAT_PT_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EEAT_PT_DIR_URL', plugin_dir_url( __FILE__ ) );
