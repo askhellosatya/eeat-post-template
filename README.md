@@ -14,21 +14,38 @@ a temporary WordPress site with the latest release and a sample post. Nothing is
 
 ## How it works
 
+```
+┌───────────────────────────────────────────┬──────────────────────┐
+│ Categories                                 │ On this page (TOC)   │
+│ Title                                      │  sticky, highlights  │
+│ Summary (own summary, or the excerpt)      │  the current section │
+│ Author · job title · dates · reading time  │ Share this post      │
+│ Featured image (above or below, setting)   │  X LinkedIn Facebook │
+│ Disclosure                                 │  WhatsApp email copy │
+│ Content                                    │                      │
+│ FAQ · Sources                              │ Related posts        │
+│ Author box with social icons               │                      │
+│ Comments                                   │                      │
+└───────────────────────────────────────────┴──────────────────────┘
+```
+
 | Where | What |
 |---|---|
-| Post screen → **E-E-A-T details** | Quick answer, disclosure, FAQ, sources, reviewer, and a switch back to the theme's layout |
-| Users → Profile → **Author expertise** | Job title, credentials, expertise, profile links |
-| Settings → **EEAT Post Template** | Placement, which parts show, editorial policy, default disclosure, schema, accent colour |
+| Post screen → **E-E-A-T details** | Summary, disclosure, FAQ, sources, reviewer, and a switch back to the theme's layout |
+| Users → Profile → **Author expertise** | Job title, credentials, expertise, profile links (shown as social icons) |
+| Settings → **EEAT Post Template** | Placement, featured image position, which parts show, table of contents, share buttons, related posts, editorial policy, default disclosure, schema, accent colour |
 
 Placement:
 
-- **Inside the post content** (default, any theme): `the_content` gets the byline, quick answer and disclosure before the text, and the FAQ, sources and author box after it.
-- **Replace the single post template:** classic themes use `templates/single-post.php`; block themes get the `single-eeat-post` block template (WordPress 6.7+), which goes first in the single template hierarchy.
+- **Replace the single post template** (default): classic themes use `templates/single-post.php`; block themes get the `single-eeat-post` block template (WordPress 6.7+), which goes first in the single template hierarchy. On screens under 1000px the layout is one column: the table of contents folds into the top of the post, and the share buttons and related posts move below it.
+- **Inside the post content** (any theme): `the_content` gets the summary, author, table of contents and disclosure before the text, and the FAQ, sources, author box, share buttons and related posts after it.
 - **Manual:** only where the **E-E-A-T section** block is placed.
 
 Each part is a template in `templates/parts/` that a theme can override in
-`<theme>/eeat-post-template/parts/`. Filters: `eeat_pt_post_types`, `eeat_pt_post_data`,
-`eeat_pt_schema`, `eeat_pt_seo_plugin_active`, `eeat_pt_block_template`, `eeat_pt_template`.
+`<theme>/eeat-post-template/parts/`. Icons come from the core Social Icons block.
+Filters: `eeat_pt_post_types`, `eeat_pt_post_data`, `eeat_pt_schema`,
+`eeat_pt_seo_plugin_active`, `eeat_pt_block_template`, `eeat_pt_share_networks`,
+`eeat_pt_related_query`, `eeat_pt_template`.
 
 ## Requirements
 

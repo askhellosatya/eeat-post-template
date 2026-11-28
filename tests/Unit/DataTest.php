@@ -57,6 +57,32 @@ class DataTest extends TestCase {
 		);
 	}
 
+	public function test_social_service_is_found_from_the_link() {
+		Functions\when( 'wp_parse_url' )->alias( 'parse_url' );
+
+		$this->assertSame( 'github', Data::social_service( 'https://github.com/asha' ) );
+		$this->assertSame( 'x', Data::social_service( 'https://twitter.com/asha' ) );
+		$this->assertSame( 'linkedin', Data::social_service( 'https://www.linkedin.com/in/asha' ) );
+		$this->assertSame( 'wordpress', Data::social_service( 'https://profiles.wordpress.org/asha/' ) ); // phpcs:ignore WordPress.WP.CapitalPDangit -- A service name.
+		$this->assertSame( 'chain', Data::social_service( 'https://asha.example/' ) );
+	}
+
+	public function test_heading_ids_are_unique_and_keep_existing_ones() {
+		Functions\when( 'wp_strip_all_tags' )->alias( 'strip_tags' );
+		Functions\when( 'sanitize_title' )->alias(
+			static function ( $text ) {
+				return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( $text ) ), '-' );
+			}
+		);
+		$used = array();
+
+		$this->assertSame( 'why-it-matters', Data::heading_id( '', 'Why it <em>matters</em>', $used ) );
+		$this->assertSame( 'why-it-matters-2', Data::heading_id( '', 'Why it matters', $used ) );
+		$this->assertSame( 'custom', Data::heading_id( ' id="custom" class="x"', 'Anything', $used ) );
+		$this->assertSame( 'h-2026-plans', Data::heading_id( '', '2026 plans', $used ) );
+		$this->assertSame( '', Data::heading_id( '', '<img src="x">', $used ) );
+	}
+
 	public function test_faq_is_empty_when_nothing_is_saved() {
 		Functions\when( 'get_post_meta' )->justReturn( '' );
 

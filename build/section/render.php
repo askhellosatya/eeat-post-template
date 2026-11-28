@@ -20,7 +20,7 @@ if ( ! $eeat_pt_post_id || ! Data::is_enabled( $eeat_pt_post_id ) ) {
 	return;
 }
 
-$eeat_pt_html = in_array( $eeat_pt_part, array( 'all', 'top', 'bottom' ), true )
+$eeat_pt_html = isset( Frontend::GROUPS[ $eeat_pt_part ] )
 	? Frontend::render_group( $eeat_pt_part, $eeat_pt_post_id )
 	: Frontend::render_part( $eeat_pt_part, $eeat_pt_post_id );
 

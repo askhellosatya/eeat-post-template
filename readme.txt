@@ -16,22 +16,25 @@ EEAT Post Template gives your blog posts a clean, writer-friendly layout built a
 
 Readers and search engines see who wrote the post, why they can be trusted, and when it was last checked. Writers fill in a few plain fields under the editor; the plugin does the rest.
 
-= What each post gets =
+= The layout =
 
-* **Author byline:** photo, name, job title, published and updated dates, reading time, who reviewed the post, and a link to your editorial policy.
-* **Quick answer:** a short box at the top that answers the post's main question.
+A clean two-column single post template:
+
+* **Header:** categories, title, a short summary (the post's own summary, or its excerpt), then the author with job title, published and updated dates, and reading time. The featured image goes above or below the header, or is hidden (your choice in the settings).
 * **Disclosure:** sponsorships, affiliate links or free products, per post or a default for the whole site.
-* **FAQ:** question and answer pairs after the post.
-* **Sources:** the references you used, as a numbered list.
-* **Author box:** bio, credentials, expertise and profile links.
+* **Content**, then an **FAQ** with question and answer pairs and the **sources** you used.
+* **Author box:** bio, credentials, expertise and social icons for the author's profiles (GitHub, LinkedIn, X, WordPress.org, YouTube and more).
+* **Sidebar:** a sticky table of contents that highlights the section being read, share buttons (X, LinkedIn, Facebook, WhatsApp, email, copy link) and related posts from the same categories. On phones the table of contents folds into the top of the post and the rest moves below it.
 * **Schema:** BlogPosting, Person (with job title, expertise and profile links), publisher, reviewer and FAQPage, as JSON-LD. Set to Automatic, it steps aside when Yoast SEO, Rank Math, All in One SEO, SEOPress or The SEO Framework already add schema.
+
+Share buttons are plain links: no scripts or trackers from the networks load on your pages.
 
 = Works with your theme =
 
 Choose the placement under Settings → EEAT Post Template:
 
-* **Inside the post content** (default): keeps your theme's layout and adds the parts before and after the text. Works with every theme.
-* **Replace the single post template:** a focused single post layout. Classic themes use the plugin's template between your theme's header and footer; block themes get a "Single post with E-E-A-T" template you can edit in the Site Editor (WordPress 6.7 or later).
+* **Replace the single post template** (default): the two-column layout. Classic themes use the plugin's template between your theme's header and footer; block themes get a "Single post with E-E-A-T" template you can edit in the Site Editor (WordPress 6.7 or later).
+* **Inside the post content:** keeps your theme's layout and adds the parts before and after the text.
 * **Only where I add the block:** place the E-E-A-T section block yourself, in a post or in a template.
 
 Any post can go back to the theme's normal layout with one tick.
@@ -41,14 +44,18 @@ Any post can go back to the theme's normal layout with one tick.
 1. Upload the plugin folder to `/wp-content/plugins/`, or install the zip from Plugins → Add New → Upload.
 2. Activate the plugin on the Plugins screen.
 3. Fill in your job title, credentials, expertise and profile links under Users → Profile.
-4. Edit a post and fill in the "E-E-A-T details" box under the editor.
+4. Edit a post and fill in the "E-E-A-T details" box under the editor: a summary, a disclosure, FAQ, sources and who reviewed it.
 5. Optional: choose the placement and your editorial policy page under Settings → EEAT Post Template.
 
 == Frequently Asked Questions ==
 
 = Does it replace my theme's single post template? =
 
-Only if you choose "Replace the single post template" in the settings. By default it keeps your theme's layout and adds the parts inside the post content.
+Yes, by default. Choose "Inside the post content" in the settings to keep your theme's layout and add the parts to the post content instead, or untick the box on a single post.
+
+= Where does the table of contents come from? =
+
+From the headings in the post (H2, or H2 and H3, in the settings). Posts with fewer headings than the minimum you set get none.
 
 = Will I get duplicate schema with my SEO plugin? =
 

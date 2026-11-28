@@ -35,7 +35,7 @@ return array(
 				'post_author'  => get_current_user_id(),
 			)
 		);
-		update_post_meta( $post_id, '_eeat_pt_quick_answer', 'Short answer.' );
+		update_post_meta( $post_id, '_eeat_pt_quick_answer', 'Short summary.' );
 		update_post_meta( $post_id, '_eeat_pt_faq', array( array( 'q' => 'Question?', 'a' => 'Answer.' ) ) );
 		update_post_meta( $post_id, '_eeat_pt_sources', 'Docs | https://developer.wordpress.org/' );
 		$GLOBALS['post'] = get_post( $post_id ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The block reads the current post.
@@ -43,14 +43,18 @@ return array(
 
 	// Rendered on the front end: block markup and/or shortcodes.
 	'render'            => array(
+		'<!-- wp:eeat-post-template/section {"part":"header"} /-->',
 		'<!-- wp:eeat-post-template/section {"part":"all"} /-->',
+		'<!-- wp:eeat-post-template/section {"part":"sidebar"} /-->',
 	),
 
 	// Extra checks on the rendered HTML.
 	'check_render'      => static function ( $html ) {
-		return 'byline=' . substr_count( $html, 'class="eeat-pt-byline"' )
-			. ' answer=' . substr_count( $html, 'class="eeat-pt-answer"' )
-			. ' faq=' . substr_count( $html, 'class="eeat-pt-faq"' );
+		return 'header=' . substr_count( $html, 'class="eeat-pt-header ' )
+			. ' summary=' . substr_count( $html, 'class="eeat-pt-summary"' )
+			. ' faq=' . substr_count( $html, 'class="eeat-pt-faq"' )
+			. ' share=' . substr_count( $html, 'eeat-pt-share__list' )
+			. ' svg=' . substr_count( $html, '<svg' );
 	},
 
 	// Prints the settings page (remove the key if the plugin has none).

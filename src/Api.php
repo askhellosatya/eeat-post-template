@@ -122,6 +122,38 @@ class Api {
 			)
 		);
 
+		// Inline SVG icons (social and share icons).
+		$allowed['svg']    = array(
+			'xmlns'       => true,
+			'viewbox'     => true,
+			'width'       => true,
+			'height'      => true,
+			'fill'        => true,
+			'version'     => true,
+			'focusable'   => true,
+			'aria-hidden' => true,
+		);
+		$allowed['path']   = array(
+			'd'         => true,
+			'fill'      => true,
+			'fill-rule' => true,
+			'clip-rule' => true,
+		);
+		$allowed['g']      = array( 'fill' => true );
+		$allowed['circle'] = array(
+			'cx'   => true,
+			'cy'   => true,
+			'r'    => true,
+			'fill' => true,
+		);
+		$allowed['button'] = array_merge(
+			isset( $allowed['button'] ) ? $allowed['button'] : array(),
+			array(
+				'type'  => true,
+				'title' => true,
+			)
+		);
+
 		$common = array(
 			'id'               => true,
 			'class'            => true,

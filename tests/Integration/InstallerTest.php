@@ -20,7 +20,7 @@ class InstallerTest extends \WP_UnitTestCase {
 
 		Installer::activate();
 
-		$this->assertSame( 'auto', Api::get_setting( 'placement' ) );
+		$this->assertSame( 'template', Api::get_setting( 'placement' ) );
 	}
 
 

@@ -1,0 +1,50 @@
+<?php
+/**
+ * Table of contents, built from the post's headings.
+ *
+ * In the sidebar it is a sticky list; in the post column (small screens, or
+ * "Inside the post content") it folds into a "Contents" toggle.
+ *
+ * Override: copy to <theme>/eeat-post-template/parts/toc.php.
+ *
+ * @package HelloSatya\EEATPostTemplate
+ *
+ * @var array $args {
+ *     @type array  $data     Data::for_post().
+ *     @type array  $headings Data::headings(): level, text, id.
+ *     @type string $context  "sidebar" or "inline".
+ * }
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$eeat_pt_label = __( 'Table of contents', 'eeat-post-template' );
+$eeat_pt_title = __( 'On this page', 'eeat-post-template' );
+
+ob_start();
+?>
+<ol class="eeat-pt-toc__list">
+	<?php foreach ( $args['headings'] as $eeat_pt_heading ) : ?>
+		<li class="eeat-pt-toc__item eeat-pt-toc__item--h<?php echo (int) $eeat_pt_heading['level']; ?>">
+			<a href="#<?php echo esc_attr( $eeat_pt_heading['id'] ); ?>"><?php echo esc_html( $eeat_pt_heading['text'] ); ?></a>
+		</li>
+	<?php endforeach; ?>
+</ol>
+<?php
+$eeat_pt_list = (string) ob_get_clean();
+
+if ( 'sidebar' === $args['context'] ) :
+	?>
+	<nav class="eeat-pt-toc eeat-pt-toc--sidebar" aria-label="<?php echo esc_attr( $eeat_pt_label ); ?>">
+		<p class="eeat-pt-sidebar__title"><?php echo esc_html( $eeat_pt_title ); ?></p>
+		<?php echo $eeat_pt_list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
+	</nav>
+<?php else : ?>
+	<nav class="eeat-pt-toc eeat-pt-toc--inline" aria-label="<?php echo esc_attr( $eeat_pt_label ); ?>">
+		<details>
+			<summary><?php echo esc_html( $eeat_pt_title ); ?></summary>
+			<?php echo $eeat_pt_list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>
+		</details>
+	</nav>
+	<?php
+endif;

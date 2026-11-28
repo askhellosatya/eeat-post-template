@@ -7,6 +7,7 @@
 
 namespace HelloSatya\EEATPostTemplate\Tests\Integration;
 
+use HelloSatya\EEATPostTemplate\Api;
 use HelloSatya\EEATPostTemplate\Data;
 use HelloSatya\EEATPostTemplate\Frontend\Schema;
 
@@ -27,6 +28,7 @@ class LayoutTest extends \WP_UnitTestCase {
 	 */
 	public function set_up() {
 		parent::set_up();
+		update_option( Api::OPTION, array_merge( Api::get_settings(), array( 'placement' => 'auto' ) ) );
 
 		$author = self::factory()->user->create(
 			array(
@@ -42,7 +44,7 @@ class LayoutTest extends \WP_UnitTestCase {
 		$this->post_id = self::factory()->post->create(
 			array(
 				'post_author'  => $author,
-				'post_content' => '<p>The body.</p>',
+				'post_content' => '<h2>First part</h2><p>The body.</p><h3>Detail</h3><p>More.</p><h2>First part</h2><p>End.</p>',
 			)
 		);
 		update_post_meta( $this->post_id, Data::META_ANSWER, 'Short answer.' );
@@ -85,8 +87,39 @@ class LayoutTest extends \WP_UnitTestCase {
 		$this->assertStringContainsString( 'Is it free?', $html );
 		$this->assertStringContainsString( 'https://developer.wordpress.org/', $html );
 		$this->assertStringNotContainsString( 'javascript:', $html );
-		$this->assertLessThan( strpos( $html, 'The body.' ), strpos( $html, 'eeat-pt-answer' ), 'Quick answer comes first.' );
+		$this->assertLessThan( strpos( $html, 'The body.' ), strpos( $html, 'eeat-pt-summary' ), 'The summary comes first.' );
 		$this->assertGreaterThan( strpos( $html, 'The body.' ), strpos( $html, 'eeat-pt-faq' ), 'FAQ comes after the content.' );
+	}
+
+	public function test_headings_get_ids_that_the_table_of_contents_links_to() {
+		$html = $this->content_on_its_page( $this->post_id );
+
+		$this->assertStringContainsString( '<h2 id="first-part">', $html );
+		$this->assertStringContainsString( '<h3 id="detail">', $html );
+		$this->assertStringContainsString( '<h2 id="first-part-2">', $html, 'Repeated headings get unique ids.' );
+		$this->assertStringContainsString( 'href="#first-part-2"', $html );
+		$this->assertSame( array( 'first-part', 'detail', 'first-part-2' ), wp_list_pluck( Data::headings( $this->post_id ), 'id' ) );
+	}
+
+	public function test_related_posts_share_a_category() {
+		$category = self::factory()->category->create();
+		wp_set_post_categories( $this->post_id, array( $category ) );
+		$related = self::factory()->post->create( array( 'post_category' => array( $category ) ) );
+		self::factory()->post->create(); // Uncategorized: not related.
+
+		$this->assertSame( array( $related ), wp_list_pluck( Data::related( $this->post_id, 3 ), 'ID' ) );
+	}
+
+	public function test_summary_falls_back_to_the_excerpt() {
+		delete_post_meta( $this->post_id, Data::META_ANSWER );
+		wp_update_post(
+			array(
+				'ID'           => $this->post_id,
+				'post_excerpt' => 'The excerpt.',
+			)
+		);
+
+		$this->assertSame( 'The excerpt.', Data::summary( get_post( $this->post_id ) ) );
 	}
 
 	public function test_nothing_is_added_when_switched_off_for_the_post() {
