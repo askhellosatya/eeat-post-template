@@ -272,7 +272,7 @@ class Data extends Api {
 	/**
 	 * A clean http(s) link, or an empty string for anything else.
 	 *
-	 * esc_url_raw() alone would turn plain text such as "my site" into
+	 * On its own, esc_url_raw() would turn plain text such as "my site" into
 	 * "http://my%20site", so the text must already look like a link.
 	 *
 	 * @param string $url Text to check.
