@@ -1,4 +1,6 @@
-# HS EEAT Single Post Template
+<p align="center"><img src=".wordpress-org/banner-1544x500.png" alt="HS EEAT Single Post Template: posts readers trust. Author box, table of contents, FAQ schema." width="100%"></p>
+
+# <img src=".wordpress-org/icon-128x128.png" alt="" width="40" height="40" align="top"> HS EEAT Single Post Template
 
 **A clean single post template for WordPress that builds reader trust: author box with credentials, sticky table of contents, FAQ, sources and E-E-A-T schema.**
 
@@ -11,26 +13,24 @@ A temporary WordPress site with the latest release and a sample post. Nothing is
 
 ## What you get
 
-```
-┌───────────────────────────────────────────┬──────────────────────┐
-│ Category                                   │ On this page (TOC)   │
-│ Title                                      │  sticky, highlights  │
-│ Summary (own summary, or the excerpt)      │  the current section │
-│ Author · job title · dates · reading time  │ Share this post      │
-│ Featured image (above or below, setting)   │  X LinkedIn Facebook │
-│ Disclosure                                 │  WhatsApp email copy │
-│ Content                                    │                      │
-│ FAQ · Sources                              │ Related posts        │
-│ Author box with social icons               │                      │
-│ Comments                                   │                      │
-└───────────────────────────────────────────┴──────────────────────┘
-```
+![The single post template: title, summary, author details and featured image, with a sticky table of contents, share buttons and related posts.](.wordpress-org/screenshot-1.png)
 
 - **Author byline and author box:** photo, job title, credentials, expertise, social icons, "Reviewed by" and an editorial policy link.
 - **Summary, disclosure, FAQ and sources** from one "E-E-A-T details" box under the editor.
 - **Sticky table of contents** from the post's headings, **share buttons** (plain links, no trackers) and **related posts**.
 - **Schema:** BlogPosting, Person, publisher, reviewer and FAQPage as JSON-LD. Skipped automatically when an SEO plugin already adds schema.
 - **Any theme:** a block template for block themes, a PHP template for classic themes, or the parts inside your theme's own layout. One column on phones.
+
+<table>
+<tr>
+<td width="50%"><img src=".wordpress-org/screenshot-2.png" alt="FAQ, sources and the author box with social icons, beside the sticky sidebar."><br><sub>FAQ, sources and the author box with social icons</sub></td>
+<td width="50%"><img src=".wordpress-org/screenshot-3.png" alt="On phones: one column with the table of contents folded into the top."><br><sub>One column on phones</sub></td>
+</tr>
+<tr>
+<td><img src=".wordpress-org/screenshot-4.png" alt="The E-E-A-T details box under the post editor."><br><sub>The E-E-A-T details box in the editor</sub></td>
+<td><img src=".wordpress-org/screenshot-5.png" alt="Author expertise fields in the user profile."><br><sub>Author expertise in the user profile</sub></td>
+</tr>
+</table>
 
 ## Quick start
 
