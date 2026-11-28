@@ -1,14 +1,14 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "eeat-post-template/section",
+	"name": "hs-eeat-single-post-template/section",
 	"version": "1.0.0",
 	"title": "E-E-A-T section",
 	"category": "theme",
 	"icon": "id-alt",
 	"description": "Shows the post's E-E-A-T parts: the header, summary, author details, table of contents, disclosure, FAQ, sources, author box, share buttons or related posts. Use it in a single post template.",
 	"keywords": [ "eeat", "author", "byline", "faq", "trust" ],
-	"textdomain": "eeat-post-template",
+	"textdomain": "hs-eeat-single-post-template",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"part": {

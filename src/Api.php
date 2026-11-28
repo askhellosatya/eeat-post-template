@@ -25,7 +25,7 @@ class Api {
 	/**
 	 * Folder inside a theme where templates can be overridden.
 	 */
-	const THEME_TEMPLATE_DIR = 'eeat-post-template';
+	const THEME_TEMPLATE_DIR = 'hs-eeat-single-post-template';
 
 	/*
 	 * ------------------------------------------------------------------
@@ -192,7 +192,7 @@ class Api {
 
 	/**
 	 * Full path of a template. A theme can override any file in templates/ by
-	 * copying it to <theme>/eeat-post-template/<same name>.
+	 * copying it to <theme>/hs-eeat-single-post-template/<same name>.
 	 *
 	 * @param string $name Template file, e.g. 'items-list.php'.
 	 * @return string Empty if not found.

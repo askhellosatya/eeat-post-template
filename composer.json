@@ -1,9 +1,9 @@
 {
-	"name": "askhellosatya/eeat-post-template",
+	"name": "askhellosatya/hs-eeat-single-post-template",
 	"description": "WordPress plugin boilerplate: a starter kit for building plugins.",
 	"type": "wordpress-plugin",
 	"license": "GPL-3.0-or-later",
-	"homepage": "https://github.com/askhellosatya/eeat-post-template",
+	"homepage": "https://github.com/askhellosatya/hs-eeat-single-post-template",
 	"require": {
 		"php": ">=7.4"
 	},
@@ -34,7 +34,7 @@
 		"lint": "parallel-lint --exclude vendor --exclude node_modules .",
 		"phpcs": "phpcs",
 		"phpcbf": "phpcbf",
-		"make-pot": "wp i18n make-pot . languages/eeat-post-template.pot --slug=eeat-post-template --domain=eeat-post-template --exclude=blocks,tests,vendor,node_modules,release,.claude",
+		"make-pot": "wp i18n make-pot . languages/hs-eeat-single-post-template.pot --slug=hs-eeat-single-post-template --domain=hs-eeat-single-post-template --exclude=blocks,tests,vendor,node_modules,release,.claude",
 		"test": "phpunit",
 		"phpstan": "phpstan analyse --memory-limit=1G"
 	},

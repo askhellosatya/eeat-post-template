@@ -57,7 +57,7 @@ class UninstallTest extends \WP_UnitTestCase {
 			return;
 		}
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'eeat-post-template/eeat-post-template.php' );
+			define( 'WP_UNINSTALL_PLUGIN', 'hs-eeat-single-post-template/hs-eeat-single-post-template.php' );
 		}
 		require dirname( __DIR__, 2 ) . '/uninstall.php';
 	}

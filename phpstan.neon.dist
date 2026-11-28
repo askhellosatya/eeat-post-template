@@ -10,7 +10,7 @@ parameters:
 	level: 5
 	phpVersion: 70400
 	paths:
-		- eeat-post-template.php
+		- hs-eeat-single-post-template.php
 		- uninstall.php
 		- src
 	bootstrapFiles:

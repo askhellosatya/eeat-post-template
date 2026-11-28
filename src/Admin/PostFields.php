@@ -48,7 +48,7 @@ class PostFields extends Api {
 		foreach ( Data::post_types() as $post_type ) {
 			add_meta_box(
 				'eeat-pt-details',
-				__( 'E-E-A-T details', 'eeat-post-template' ),
+				__( 'E-E-A-T details', 'hs-eeat-single-post-template' ),
 				array( $this, 'render' ),
 				$post_type,
 				'normal',
@@ -76,29 +76,29 @@ class PostFields extends Api {
 		?>
 		<div class="eeat-pt-box">
 			<p class="eeat-pt-box__intro">
-				<?php esc_html_e( 'These details show readers and search engines who wrote this post and why it can be trusted. Leave a field empty to hide that part.', 'eeat-post-template' ); ?>
+				<?php esc_html_e( 'These details show readers and search engines who wrote this post and why it can be trusted. Leave a field empty to hide that part.', 'hs-eeat-single-post-template' ); ?>
 			</p>
 
 			<p class="eeat-pt-box__field">
-				<label for="eeat-pt-answer"><strong><?php esc_html_e( 'Summary', 'eeat-post-template' ); ?></strong></label>
+				<label for="eeat-pt-answer"><strong><?php esc_html_e( 'Summary', 'hs-eeat-single-post-template' ); ?></strong></label>
 				<textarea id="eeat-pt-answer" name="eeat_pt_answer" rows="3" class="widefat" placeholder="<?php echo esc_attr( wp_strip_all_tags( $post->post_excerpt ) ); ?>"><?php echo esc_textarea( $answer ); ?></textarea>
-				<span class="description"><?php esc_html_e( 'One or two sentences under the title that answer the post\'s main question. Leave empty to use the excerpt.', 'eeat-post-template' ); ?></span>
+				<span class="description"><?php esc_html_e( 'One or two sentences under the title that answer the post\'s main question. Leave empty to use the excerpt.', 'hs-eeat-single-post-template' ); ?></span>
 			</p>
 
 			<p class="eeat-pt-box__field">
-				<label for="eeat-pt-disclosure"><strong><?php esc_html_e( 'Disclosure', 'eeat-post-template' ); ?></strong></label>
+				<label for="eeat-pt-disclosure"><strong><?php esc_html_e( 'Disclosure', 'hs-eeat-single-post-template' ); ?></strong></label>
 				<textarea id="eeat-pt-disclosure" name="eeat_pt_disclosure" rows="2" class="widefat" placeholder="<?php echo esc_attr( $default ); ?>"><?php echo esc_textarea( $disclosure ); ?></textarea>
 				<span class="description">
 					<?php
 					echo '' !== $default
-						? esc_html__( 'Sponsorships, affiliate links or anything you received for free. Leave empty to use the default disclosure from the settings.', 'eeat-post-template' )
-						: esc_html__( 'Sponsorships, affiliate links or anything you received for free.', 'eeat-post-template' );
+						? esc_html__( 'Sponsorships, affiliate links or anything you received for free. Leave empty to use the default disclosure from the settings.', 'hs-eeat-single-post-template' )
+						: esc_html__( 'Sponsorships, affiliate links or anything you received for free.', 'hs-eeat-single-post-template' );
 					?>
 				</span>
 			</p>
 
 			<fieldset class="eeat-pt-box__field eeat-pt-faq-editor">
-				<legend><strong><?php esc_html_e( 'Frequently asked questions', 'eeat-post-template' ); ?></strong></legend>
+				<legend><strong><?php esc_html_e( 'Frequently asked questions', 'hs-eeat-single-post-template' ); ?></strong></legend>
 				<div class="eeat-pt-faq-editor__rows">
 					<?php
 					foreach ( $faq as $row ) {
@@ -107,36 +107,36 @@ class PostFields extends Api {
 					?>
 				</div>
 				<template class="eeat-pt-faq-editor__template"><?php $this->faq_row( '', '' ); ?></template>
-				<button type="button" class="button eeat-pt-faq-editor__add"><?php esc_html_e( 'Add a question', 'eeat-post-template' ); ?></button>
+				<button type="button" class="button eeat-pt-faq-editor__add"><?php esc_html_e( 'Add a question', 'hs-eeat-single-post-template' ); ?></button>
 			</fieldset>
 
 			<p class="eeat-pt-box__field">
-				<label for="eeat-pt-sources"><strong><?php esc_html_e( 'Sources', 'eeat-post-template' ); ?></strong></label>
-				<textarea id="eeat-pt-sources" name="eeat_pt_sources" rows="3" class="widefat code" placeholder="<?php esc_attr_e( 'WordPress Developer Resources | https://developer.wordpress.org/', 'eeat-post-template' ); ?>"><?php echo esc_textarea( $sources ); ?></textarea>
-				<span class="description"><?php esc_html_e( 'One per line: a title, a | sign and the link, or just the link.', 'eeat-post-template' ); ?></span>
+				<label for="eeat-pt-sources"><strong><?php esc_html_e( 'Sources', 'hs-eeat-single-post-template' ); ?></strong></label>
+				<textarea id="eeat-pt-sources" name="eeat_pt_sources" rows="3" class="widefat code" placeholder="<?php esc_attr_e( 'WordPress Developer Resources | https://developer.wordpress.org/', 'hs-eeat-single-post-template' ); ?>"><?php echo esc_textarea( $sources ); ?></textarea>
+				<span class="description"><?php esc_html_e( 'One per line: a title, a | sign and the link, or just the link.', 'hs-eeat-single-post-template' ); ?></span>
 			</p>
 
 			<p class="eeat-pt-box__field">
-				<label for="eeat-pt-reviewer"><strong><?php esc_html_e( 'Reviewed by', 'eeat-post-template' ); ?></strong></label><br>
+				<label for="eeat-pt-reviewer"><strong><?php esc_html_e( 'Reviewed by', 'hs-eeat-single-post-template' ); ?></strong></label><br>
 				<?php
 				wp_dropdown_users(
 					array(
 						'name'              => 'eeat_pt_reviewer',
 						'id'                => 'eeat-pt-reviewer',
 						'selected'          => $reviewer,
-						'show_option_none'  => __( 'Nobody', 'eeat-post-template' ),
+						'show_option_none'  => __( 'Nobody', 'hs-eeat-single-post-template' ),
 						'option_none_value' => 0,
 						'capability'        => array( 'edit_posts' ),
 					)
 				);
 				?>
-				<br><span class="description"><?php esc_html_e( 'An expert who checked the facts. Shown in the byline.', 'eeat-post-template' ); ?></span>
+				<br><span class="description"><?php esc_html_e( 'An expert who checked the facts. Shown in the byline.', 'hs-eeat-single-post-template' ); ?></span>
 			</p>
 
 			<p class="eeat-pt-box__field">
 				<label>
 					<input type="checkbox" name="eeat_pt_disabled" value="1" <?php checked( $disabled ); ?>>
-					<?php esc_html_e( 'Use the theme\'s normal layout for this post', 'eeat-post-template' ); ?>
+					<?php esc_html_e( 'Use the theme\'s normal layout for this post', 'hs-eeat-single-post-template' ); ?>
 				</label>
 			</p>
 		</div>
@@ -153,9 +153,9 @@ class PostFields extends Api {
 	private function faq_row( $question, $answer ) {
 		?>
 		<div class="eeat-pt-faq-editor__row">
-			<input type="text" name="eeat_pt_faq[q][]" value="<?php echo esc_attr( $question ); ?>" class="widefat" placeholder="<?php esc_attr_e( 'Question', 'eeat-post-template' ); ?>" aria-label="<?php esc_attr_e( 'Question', 'eeat-post-template' ); ?>">
-			<textarea name="eeat_pt_faq[a][]" rows="2" class="widefat" placeholder="<?php esc_attr_e( 'Answer', 'eeat-post-template' ); ?>" aria-label="<?php esc_attr_e( 'Answer', 'eeat-post-template' ); ?>"><?php echo esc_textarea( $answer ); ?></textarea>
-			<button type="button" class="button-link button-link-delete eeat-pt-faq-editor__remove"><?php esc_html_e( 'Remove', 'eeat-post-template' ); ?></button>
+			<input type="text" name="eeat_pt_faq[q][]" value="<?php echo esc_attr( $question ); ?>" class="widefat" placeholder="<?php esc_attr_e( 'Question', 'hs-eeat-single-post-template' ); ?>" aria-label="<?php esc_attr_e( 'Question', 'hs-eeat-single-post-template' ); ?>">
+			<textarea name="eeat_pt_faq[a][]" rows="2" class="widefat" placeholder="<?php esc_attr_e( 'Answer', 'hs-eeat-single-post-template' ); ?>" aria-label="<?php esc_attr_e( 'Answer', 'hs-eeat-single-post-template' ); ?>"><?php echo esc_textarea( $answer ); ?></textarea>
+			<button type="button" class="button-link button-link-delete eeat-pt-faq-editor__remove"><?php esc_html_e( 'Remove', 'hs-eeat-single-post-template' ); ?></button>
 		</div>
 		<?php
 	}

@@ -2,7 +2,7 @@
 /**
  * Byline: author, job title, dates, reading time, reviewer and editorial policy.
  *
- * Override: copy to <theme>/eeat-post-template/parts/byline.php.
+ * Override: copy to <theme>/hs-eeat-single-post-template/parts/byline.php.
  *
  * @package HelloSatya\EEATPostTemplate
  *
@@ -24,7 +24,7 @@ $eeat_pt_format = get_option( 'date_format' );
 			<?php
 			printf(
 				/* translators: %s: author name, linked to their posts. */
-				esc_html__( 'By %s', 'eeat-post-template' ),
+				esc_html__( 'By %s', 'hs-eeat-single-post-template' ),
 				'<a href="' . esc_url( $eeat_pt_author['archive_url'] ) . '" rel="author">' . esc_html( $eeat_pt_author['name'] ) . '</a>'
 			);
 			if ( '' !== $eeat_pt_author['job_title'] ) {
@@ -37,7 +37,7 @@ $eeat_pt_format = get_option( 'date_format' );
 				<?php
 				printf(
 					/* translators: %s: date the post was published. */
-					esc_html__( 'Published %s', 'eeat-post-template' ),
+					esc_html__( 'Published %s', 'hs-eeat-single-post-template' ),
 					'<time datetime="' . esc_attr( gmdate( 'c', $eeat_pt_data['published'] ) ) . '">' . esc_html( wp_date( $eeat_pt_format, $eeat_pt_data['published'] ) ) . '</time>'
 				);
 				?>
@@ -47,7 +47,7 @@ $eeat_pt_format = get_option( 'date_format' );
 					<?php
 					printf(
 						/* translators: %s: date the post was last updated. */
-						esc_html__( 'Updated %s', 'eeat-post-template' ),
+						esc_html__( 'Updated %s', 'hs-eeat-single-post-template' ),
 						'<time datetime="' . esc_attr( gmdate( 'c', $eeat_pt_data['modified'] ) ) . '">' . esc_html( wp_date( $eeat_pt_format, $eeat_pt_data['modified'] ) ) . '</time>'
 					);
 					?>
@@ -59,7 +59,7 @@ $eeat_pt_format = get_option( 'date_format' );
 					echo esc_html(
 						sprintf(
 							/* translators: %d: reading time in minutes. */
-							_n( '%d min read', '%d min read', $eeat_pt_data['reading_time'], 'eeat-post-template' ),
+							_n( '%d min read', '%d min read', $eeat_pt_data['reading_time'], 'hs-eeat-single-post-template' ),
 							$eeat_pt_data['reading_time']
 						)
 					);
@@ -79,14 +79,14 @@ $eeat_pt_format = get_option( 'date_format' );
 						}
 						printf(
 							/* translators: %s: name of the person who reviewed the post, with their job title. */
-							esc_html__( 'Reviewed by %s', 'eeat-post-template' ),
+							esc_html__( 'Reviewed by %s', 'hs-eeat-single-post-template' ),
 							$eeat_pt_name // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 						);
 						?>
 					</span>
 				<?php endif; ?>
 				<?php if ( '' !== $eeat_pt_data['policy_url'] ) : ?>
-					<a class="eeat-pt-byline__policy" href="<?php echo esc_url( $eeat_pt_data['policy_url'] ); ?>"><?php echo esc_html( '' !== $eeat_pt_data['policy_label'] ? $eeat_pt_data['policy_label'] : __( 'Editorial policy', 'eeat-post-template' ) ); ?></a>
+					<a class="eeat-pt-byline__policy" href="<?php echo esc_url( $eeat_pt_data['policy_url'] ); ?>"><?php echo esc_html( '' !== $eeat_pt_data['policy_label'] ? $eeat_pt_data['policy_label'] : __( 'Editorial policy', 'hs-eeat-single-post-template' ) ); ?></a>
 				<?php endif; ?>
 			</p>
 		<?php endif; ?>

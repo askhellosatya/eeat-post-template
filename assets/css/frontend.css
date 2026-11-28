@@ -70,7 +70,7 @@
 		grid-row: 1 / span 2;
 	}
 
-	.eeat-pt-sidebar > .wp-block-eeat-post-template-section {
+	.eeat-pt-sidebar > .wp-block-hs-eeat-single-post-template-section {
 		height: 100%; /* Block themes: the block's wrapper, so the sticky part can travel. */
 	}
 

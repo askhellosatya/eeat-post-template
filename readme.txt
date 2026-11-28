@@ -1,6 +1,6 @@
-=== EEAT Post Template ===
+=== HS EEAT Single Post Template – Author Box, TOC & FAQ Schema ===
 Contributors: hellosatya
-Tags: eeat, author bio, schema, single post, faq
+Tags: author box, table of contents, faq schema, single post template, eeat
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -8,86 +8,137 @@ Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-A writer-friendly single post template that adds E-E-A-T signals: author byline, quick answer, disclosure, FAQ, author bio and schema.
+A clean single post template that builds reader trust: author box with credentials, sticky table of contents, FAQ, sources and E-E-A-T schema.
 
 == Description ==
 
-EEAT Post Template gives your blog posts a clean, writer-friendly layout built around E-E-A-T: experience, expertise, authoritativeness and trust.
+**HS EEAT Single Post Template** turns every blog post into a clear, trustworthy article. It shows readers who wrote the post, why that person knows the topic, when it was last updated and where the facts come from. It also tells search engines the same thing with structured data.
 
-Readers and search engines see who wrote the post, why they can be trusted, and when it was last checked. Writers fill in a few plain fields under the editor; the plugin does the rest.
+You fill in a few plain fields. The plugin does the layout, the design and the schema. No page builder, no shortcodes, no coding.
 
-= The layout =
+= Why E-E-A-T matters =
 
-A clean two-column single post template:
+E-E-A-T stands for **Experience, Expertise, Authoritativeness and Trust**. Google's search quality guidelines use it to judge whether content is helpful and reliable, especially for advice on money, health, technology and products. Readers look for the same signals: a real author, clear dates, honest disclosures and sources. This plugin puts all of them on every post, in the same place, every time.
 
-* **Header:** categories, title, a short summary (the post's own summary, or its excerpt), then the author with job title, published and updated dates, and reading time. The featured image goes above or below the header, or is hidden (your choice in the settings).
-* **Disclosure:** sponsorships, affiliate links or free products, per post or a default for the whole site.
-* **Content**, then an **FAQ** with question and answer pairs and the **sources** you used.
-* **Author box:** bio, credentials, expertise and social icons for the author's profiles (GitHub, LinkedIn, X, WordPress.org, YouTube and more).
-* **Sidebar:** a sticky table of contents that highlights the section being read, share buttons (X, LinkedIn, Facebook, WhatsApp, email, copy link) and related posts from the same categories. On phones the table of contents folds into the top of the post and the rest moves below it.
-* **Schema:** BlogPosting, Person (with job title, expertise and profile links), publisher, reviewer and FAQPage, as JSON-LD. Set to Automatic, it steps aside when Yoast SEO, Rank Math, All in One SEO, SEOPress or The SEO Framework already add schema.
+= What your posts get =
 
-Share buttons are plain links: no scripts or trackers from the networks load on your pages.
+**A clear header**
+
+* Category, title and a one-line summary under the title (your own summary, or the post excerpt).
+* The author's photo, name and job title, the published and updated dates, and the reading time.
+* "Reviewed by" for posts an expert has checked, and a link to your editorial policy.
+* The featured image above or below the header, or hidden.
+
+**Trust built into the post**
+
+* **Disclosure box** for sponsorships, affiliate links or free products, per post or a default for the whole site.
+* **FAQ section** with question and answer pairs, added in the editor with one click.
+* **Sources list** that links to the research and references you used.
+* **Author box** with bio, credentials, areas of expertise and social icons for LinkedIn, GitHub, X, WordPress.org, YouTube, Instagram and more.
+
+**A sidebar that keeps readers reading**
+
+* **Sticky table of contents**, built from your headings. It stays in view while readers scroll and highlights the section they are reading.
+* **Share buttons** for X, LinkedIn, Facebook, WhatsApp, email and copy link. They are plain links: no tracking scripts from social networks load on your pages.
+* **Related posts** from the same category, with thumbnails.
+
+On phones the layout becomes one column: the table of contents folds into an "On this page" menu at the top, and the share buttons and related posts move below the post.
+
+**Schema for search engines**
+
+The plugin adds JSON-LD structured data for **BlogPosting**, the author as a **Person** (job title, expertise and profile links), the **publisher**, the **reviewer** and **FAQPage**. If Yoast SEO, Rank Math, All in One SEO, SEOPress or The SEO Framework already adds schema, the plugin steps aside automatically, so you never get duplicate markup.
 
 = Works with your theme =
 
-Choose the placement under Settings → EEAT Post Template:
+* **Block themes** (like Twenty Twenty-Five) get a "Single post with E-E-A-T" template that you can also edit in the Site Editor (WordPress 6.7 or later).
+* **Classic themes** (like Twenty Twenty-One) get the same layout between your theme's header and footer.
+* Prefer your theme's own layout? Choose "Inside the post content" and the parts are added before and after the text instead.
+* Want full control? Place the **E-E-A-T section** block yourself, in a post or a template.
 
-* **Replace the single post template** (default): the two-column layout. Classic themes use the plugin's template between your theme's header and footer; block themes get a "Single post with E-E-A-T" template you can edit in the Site Editor (WordPress 6.7 or later).
-* **Inside the post content:** keeps your theme's layout and adds the parts before and after the text.
-* **Only where I add the block:** place the E-E-A-T section block yourself, in a post or in a template.
+Any single post can go back to the theme's normal layout with one tick.
 
-Any post can go back to the theme's normal layout with one tick.
+= Made for writers =
+
+* Everything is in one "E-E-A-T details" box under the editor. Leave a field empty and that part simply doesn't show.
+* Author details are filled in once, in the user profile, and appear on every post.
+* Light, fast and accessible: one small stylesheet and script, loaded only on posts, with keyboard-friendly links and proper headings.
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/`, or install the zip from Plugins → Add New → Upload.
-2. Activate the plugin on the Plugins screen.
-3. Fill in your job title, credentials, expertise and profile links under Users → Profile.
-4. Edit a post and fill in the "E-E-A-T details" box under the editor: a summary, a disclosure, FAQ, sources and who reviewed it.
-5. Optional: choose the placement and your editorial policy page under Settings → EEAT Post Template.
+1. In your dashboard, go to **Plugins → Add New Plugin**, search for "HS EEAT Single Post Template" and click **Install Now**, then **Activate**. (Or upload the zip from Plugins → Add New Plugin → Upload Plugin.)
+2. Go to **Users → Profile** and fill in your job title, credentials, expertise and profile links under "Author expertise (E-E-A-T)".
+3. Edit any post and fill in the **E-E-A-T details** box under the editor: summary, disclosure, FAQ, sources and reviewer.
+
+That's it. Open the post to see the new layout. To change what shows, go to **Settings → HS EEAT Single Post Template**.
 
 == Frequently Asked Questions ==
 
+= What is E-E-A-T and does this plugin help with SEO? =
+
+E-E-A-T (Experience, Expertise, Authoritativeness, Trust) is how Google's quality guidelines describe trustworthy content. The plugin makes those signals visible on the page (author, credentials, dates, sources, disclosures) and adds matching schema. It can't guarantee rankings, but it helps readers and search engines see why your content can be trusted.
+
+= How do I add an author box to my posts? =
+
+Activate the plugin and fill in your profile under Users → Profile. The author box appears after every post with your photo, bio, job title, expertise and social icons.
+
+= How do I add a table of contents? =
+
+You don't need to do anything. The table of contents is built from the headings in each post (H2, or H2 and H3). Posts with fewer than two headings get none; you can change that number in the settings.
+
+= Does it add FAQ schema? =
+
+Yes. Add questions and answers in the E-E-A-T details box and the plugin adds FAQPage schema along with the visible FAQ section.
+
+= Will I get duplicate schema with Yoast SEO or Rank Math? =
+
+No. With the default "Automatic" setting the plugin adds no schema when a known SEO plugin is active. You can also choose "Always" or "Never".
+
 = Does it replace my theme's single post template? =
 
-Yes, by default. Choose "Inside the post content" in the settings to keep your theme's layout and add the parts to the post content instead, or untick the box on a single post.
+Yes, by default. Choose "Inside the post content" in the settings to keep your theme's layout, or tick "Use the theme's normal layout for this post" on any single post.
 
-= Where does the table of contents come from? =
+= Does it work with block themes and classic themes? =
 
-From the headings in the post (H2, or H2 and H3, in the settings). Posts with fewer headings than the minimum you set get none.
+Yes, both. Block themes get an editable block template; classic themes get a PHP template between your theme's header and footer.
 
-= Will I get duplicate schema with my SEO plugin? =
+= Where do the author's photo and bio come from? =
 
-No. With the default "Automatic" setting the plugin adds no schema when a known SEO plugin is active. Choose "Always" or "Never" to decide yourself.
+The photo is your WordPress profile picture (Gravatar, or an avatar plugin). The bio is the Biographical Info field in your profile.
 
-= Where does the author's photo and bio come from? =
+= Do the share buttons track my visitors? =
 
-The photo is the WordPress avatar (Gravatar, or an avatar plugin). The bio is the Biographical Info field of the user's profile.
+No. They are plain links to each network's share page. Nothing loads from social networks until a visitor clicks.
 
-= Can I change how a part looks? =
+= Can I change how it looks? =
 
-Copy a file from the plugin's `templates/` folder to `wp-content/themes/<your-theme>/eeat-post-template/` (keeping the `parts/` folder) and edit the copy. The accent colour is in the settings.
+Pick an accent colour in the settings. For bigger changes, copy any file from the plugin's `templates/` folder to `wp-content/themes/your-theme/hs-eeat-single-post-template/` and edit the copy.
 
 = Can I use it on pages or custom post types? =
 
 Yes, with the `eeat_pt_post_types` filter, for example `add_filter( 'eeat_pt_post_types', fn( $types ) => array( 'post', 'guide' ) );`.
 
+= I used the plugin when it was called "EEAT Post Template". What changes? =
+
+Only the name and folder. Install and activate this version, then delete the old one: your settings, post details and author fields carry over.
+
 = Is my data deleted when I delete the plugin? =
 
-Only if "Delete data on uninstall" is ticked in the settings.
+Only if you tick "Delete data on uninstall" in the settings.
 
 = Where is the source code of the block script? =
 
-The JavaScript in `build/` is compiled. Its source is in the `blocks/` folder of the [GitHub repository](https://github.com/askhellosatya/eeat-post-template); `npm install && npm run build` compiles it again.
+The JavaScript in `build/` is compiled. Its source is in the `blocks/` folder of the [GitHub repository](https://github.com/askhellosatya/hs-eeat-single-post-template); `npm install && npm run build` compiles it again.
 
 = Which third-party code does the plugin include? =
 
-See `THIRD-PARTY-NOTICES.txt` in the plugin folder: it lists any bundled libraries with their licences.
+See `THIRD-PARTY-NOTICES.txt` in the plugin folder.
 
 == External services ==
 
-This plugin does not connect to any external service. Author photos use WordPress's own avatar function, which loads them from Gravatar unless your site uses another avatar source.
+This plugin does not connect to any external service by itself.
+
+* Author photos use WordPress's own avatar function, which loads them from Gravatar unless your site uses another avatar source.
+* Share buttons are plain links to X, LinkedIn, Facebook, WhatsApp and email. No data is sent to these services unless a visitor clicks a button, which opens that service's share page with the post's title and link. See each service's terms and privacy policy: [X](https://x.com/en/privacy), [LinkedIn](https://www.linkedin.com/legal/privacy-policy), [Facebook](https://www.facebook.com/privacy/policy/), [WhatsApp](https://www.whatsapp.com/legal/privacy-policy).
 
 == Changelog ==
 

@@ -2,7 +2,7 @@
 /**
  * Summary under the title: the post's own summary, or else its excerpt.
  *
- * Override: copy to <theme>/eeat-post-template/parts/summary.php.
+ * Override: copy to <theme>/hs-eeat-single-post-template/parts/summary.php.
  *
  * @package HelloSatya\EEATPostTemplate
  *

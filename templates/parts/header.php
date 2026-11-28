@@ -3,7 +3,7 @@
  * Post header of the two-column template: categories, title, summary, author
  * and dates, and the featured image above or below them (setting).
  *
- * Override: copy to <theme>/eeat-post-template/parts/header.php.
+ * Override: copy to <theme>/hs-eeat-single-post-template/parts/header.php.
  *
  * @package HelloSatya\EEATPostTemplate
  *

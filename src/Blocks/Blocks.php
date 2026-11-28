@@ -69,10 +69,10 @@ class Blocks extends Api {
 			return;
 		}
 		register_block_template(
-			'eeat-post-template//' . self::TEMPLATE,
+			'hs-eeat-single-post-template//' . self::TEMPLATE,
 			array(
-				'title'       => __( 'Single post with E-E-A-T', 'eeat-post-template' ),
-				'description' => __( 'A two-column single post layout: title, summary and author details, disclosure, content, FAQ and author box, with a sticky table of contents, share buttons and related posts beside it.', 'eeat-post-template' ),
+				'title'       => __( 'Single post with E-E-A-T', 'hs-eeat-single-post-template' ),
+				'description' => __( 'A two-column single post layout: title, summary and author details, disclosure, content, FAQ and author box, with a sticky table of contents, share buttons and related posts beside it.', 'hs-eeat-single-post-template' ),
 				'content'     => self::template_content(),
 				'post_types'  => Data::post_types(),
 			)
@@ -108,11 +108,11 @@ class Blocks extends Api {
 				'<main class="wp-block-group eeat-pt-single eeat-pt-layout">',
 				'<!-- wp:group {"className":"eeat-pt-main","layout":{"type":"default"}} -->',
 				'<div class="wp-block-group eeat-pt-main">',
-				'<!-- wp:eeat-post-template/section {"part":"header"} /-->',
-				'<!-- wp:eeat-post-template/section {"part":"toc"} /-->',
-				'<!-- wp:eeat-post-template/section {"part":"disclosure"} /-->',
+				'<!-- wp:hs-eeat-single-post-template/section {"part":"header"} /-->',
+				'<!-- wp:hs-eeat-single-post-template/section {"part":"toc"} /-->',
+				'<!-- wp:hs-eeat-single-post-template/section {"part":"disclosure"} /-->',
 				'<!-- wp:post-content {"className":"eeat-pt-content","layout":{"type":"default"}} /-->',
-				'<!-- wp:eeat-post-template/section {"part":"after-content"} /-->',
+				'<!-- wp:hs-eeat-single-post-template/section {"part":"after-content"} /-->',
 				'<!-- wp:post-terms {"term":"post_tag","className":"eeat-pt-tags"} /-->',
 				'',
 				'</div>',
@@ -120,7 +120,7 @@ class Blocks extends Api {
 				'',
 				'<!-- wp:group {"tagName":"aside","className":"eeat-pt-sidebar","layout":{"type":"default"}} -->',
 				'<aside class="wp-block-group eeat-pt-sidebar">',
-				'<!-- wp:eeat-post-template/section {"part":"sidebar"} /-->',
+				'<!-- wp:hs-eeat-single-post-template/section {"part":"sidebar"} /-->',
 				'</aside>',
 				'<!-- /wp:group -->',
 				'',

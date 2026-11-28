@@ -2,7 +2,7 @@
 /**
  * Author box: photo, name, job title, credentials, bio, expertise and social icons.
  *
- * Override: copy to <theme>/eeat-post-template/parts/author.php.
+ * Override: copy to <theme>/hs-eeat-single-post-template/parts/author.php.
  *
  * @package HelloSatya\EEATPostTemplate
  *
@@ -22,7 +22,7 @@ $eeat_pt_heading_id = 'eeat-pt-author-' . (int) $args['data']['post_id'];
 		<img class="eeat-pt-author__avatar" src="<?php echo esc_url( $eeat_pt_author['avatar'] ); ?>" alt="" width="96" height="96" loading="lazy" decoding="async">
 	<?php endif; ?>
 	<div class="eeat-pt-author__body">
-		<p class="eeat-pt-author__eyebrow"><?php esc_html_e( 'About the author', 'eeat-post-template' ); ?></p>
+		<p class="eeat-pt-author__eyebrow"><?php esc_html_e( 'About the author', 'hs-eeat-single-post-template' ); ?></p>
 		<h2 class="eeat-pt-author__name" id="<?php echo esc_attr( $eeat_pt_heading_id ); ?>">
 			<a href="<?php echo esc_url( '' !== $eeat_pt_author['website'] ? $eeat_pt_author['website'] : $eeat_pt_author['archive_url'] ); ?>"><?php echo esc_html( $eeat_pt_author['name'] ); ?></a>
 		</h2>
@@ -37,7 +37,7 @@ $eeat_pt_heading_id = 'eeat-pt-author-' . (int) $args['data']['post_id'];
 		<?php endif; ?>
 		<?php if ( $eeat_pt_author['expertise'] ) : ?>
 			<p class="eeat-pt-author__expertise">
-				<span class="screen-reader-text"><?php esc_html_e( 'Expertise:', 'eeat-post-template' ); ?></span>
+				<span class="screen-reader-text"><?php esc_html_e( 'Expertise:', 'hs-eeat-single-post-template' ); ?></span>
 				<?php foreach ( $eeat_pt_author['expertise'] as $eeat_pt_topic ) : ?>
 					<span class="eeat-pt-author__topic"><?php echo esc_html( $eeat_pt_topic ); ?></span>
 				<?php endforeach; ?>
@@ -56,7 +56,7 @@ $eeat_pt_heading_id = 'eeat-pt-author-' . (int) $args['data']['post_id'];
 					<?php
 					$eeat_pt_service = Data::social_service( $eeat_pt_link );
 					$eeat_pt_label   = $eeat_pt_link === $eeat_pt_author['website']
-						? __( 'Website', 'eeat-post-template' )
+						? __( 'Website', 'hs-eeat-single-post-template' )
 						: Data::url_label( $eeat_pt_link );
 					?>
 					<li>
@@ -72,7 +72,7 @@ $eeat_pt_heading_id = 'eeat-pt-author-' . (int) $args['data']['post_id'];
 			<a href="<?php echo esc_url( $eeat_pt_author['archive_url'] ); ?>">
 				<?php
 				/* translators: %s: author name. */
-				echo esc_html( sprintf( __( 'More posts by %s', 'eeat-post-template' ), $eeat_pt_author['name'] ) );
+				echo esc_html( sprintf( __( 'More posts by %s', 'hs-eeat-single-post-template' ), $eeat_pt_author['name'] ) );
 				?>
 			</a>
 		</p>

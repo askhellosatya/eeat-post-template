@@ -43,9 +43,9 @@ return array(
 
 	// Rendered on the front end: block markup and/or shortcodes.
 	'render'            => array(
-		'<!-- wp:eeat-post-template/section {"part":"header"} /-->',
-		'<!-- wp:eeat-post-template/section {"part":"all"} /-->',
-		'<!-- wp:eeat-post-template/section {"part":"sidebar"} /-->',
+		'<!-- wp:hs-eeat-single-post-template/section {"part":"header"} /-->',
+		'<!-- wp:hs-eeat-single-post-template/section {"part":"all"} /-->',
+		'<!-- wp:hs-eeat-single-post-template/section {"part":"sidebar"} /-->',
 	),
 
 	// Extra checks on the rendered HTML.

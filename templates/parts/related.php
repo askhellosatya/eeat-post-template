@@ -2,7 +2,7 @@
 /**
  * Related posts: newest posts from the same categories.
  *
- * Override: copy to <theme>/eeat-post-template/parts/related.php.
+ * Override: copy to <theme>/hs-eeat-single-post-template/parts/related.php.
  *
  * @package HelloSatya\EEATPostTemplate
  *
@@ -15,8 +15,8 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<section class="eeat-pt-related eeat-pt-related--<?php echo esc_attr( $args['context'] ); ?>" aria-label="<?php esc_attr_e( 'Related posts', 'eeat-post-template' ); ?>">
-	<p class="eeat-pt-sidebar__title"><?php esc_html_e( 'Related posts', 'eeat-post-template' ); ?></p>
+<section class="eeat-pt-related eeat-pt-related--<?php echo esc_attr( $args['context'] ); ?>" aria-label="<?php esc_attr_e( 'Related posts', 'hs-eeat-single-post-template' ); ?>">
+	<p class="eeat-pt-sidebar__title"><?php esc_html_e( 'Related posts', 'hs-eeat-single-post-template' ); ?></p>
 	<ul class="eeat-pt-related__list">
 		<?php foreach ( $args['posts'] as $eeat_pt_related ) : ?>
 			<li class="eeat-pt-related__item">
