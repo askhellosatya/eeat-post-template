@@ -2,15 +2,18 @@
 /**
  * Front end: shows the E-E-A-T parts on single posts.
  *
- * The parts are templates in templates/parts/ (byline, answer, disclosure,
- * faq, sources, author), which a theme can override by copying them to
- * <theme>/eeat-post-template/parts/. Where they go depends on the Placement
- * setting (Data::placement()):
+ * The parts are templates in templates/parts/ (header, summary, byline, toc,
+ * disclosure, faq, sources, author, share, related), which a theme can
+ * override by copying them to <theme>/eeat-post-template/parts/. Where they
+ * go depends on the Placement setting (Data::placement()):
  *
- * - auto:     added to the post content: byline, quick answer and disclosure
- *             before it, FAQ, sources and author box after it. Any theme.
- * - template: classic themes get templates/single-post.php; block themes get
- *             the block template from Blocks\Blocks.
+ * - template: a two-column layout. Classic themes get
+ *             templates/single-post.php; block themes get the block template
+ *             from Blocks\Blocks. The post is on the left; the table of
+ *             contents, share buttons and related posts on the right.
+ * - auto:     added to the post content of the theme's own template: summary,
+ *             author, table of contents and disclosure before it; FAQ,
+ *             sources, author box, share buttons and related posts after it.
  * - manual:   only where the E-E-A-T section block is placed.
  *
  * @package HelloSatya\EEATPostTemplate
@@ -29,22 +32,34 @@ defined( 'ABSPATH' ) || exit;
 class Frontend extends Api {
 
 	/**
-	 * Style handle.
+	 * Style and script handle.
 	 */
 	const HANDLE = 'eeat-pt-frontend';
 
 	/**
-	 * Every part, in page order.
+	 * Every part.
 	 */
-	const PARTS = array( 'byline', 'answer', 'disclosure', 'faq', 'sources', 'author' );
+	const PARTS = array( 'header', 'summary', 'byline', 'toc', 'disclosure', 'faq', 'sources', 'author', 'share', 'related' );
 
 	/**
-	 * Parts shown before and after the post content.
+	 * Groups of parts, in page order.
+	 *
+	 * - top / bottom:  before and after the content (placement "auto").
+	 * - after-content: after the content in the two-column template.
+	 * - sidebar:       the right-hand column of the two-column template.
 	 */
 	const GROUPS = array(
-		'top'    => array( 'byline', 'answer', 'disclosure' ),
-		'bottom' => array( 'faq', 'sources', 'author' ),
+		'top'           => array( 'summary', 'byline', 'toc', 'disclosure' ),
+		'bottom'        => array( 'faq', 'sources', 'author', 'share', 'related' ),
+		'after-content' => array( 'faq', 'sources', 'author' ),
+		'sidebar'       => array( 'toc', 'share', 'related' ),
+		'all'           => array( 'summary', 'byline', 'toc', 'disclosure', 'faq', 'sources', 'author', 'share', 'related' ),
 	);
+
+	/**
+	 * Old part names, still accepted by the block.
+	 */
+	const ALIASES = array( 'answer' => 'summary' );
 
 	/**
 	 * Register front-end hooks.
@@ -52,12 +67,15 @@ class Frontend extends Api {
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_assets' ), 5 ); // Before blocks register, as block.json uses the handle.
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+		add_filter( 'the_content', array( $this, 'add_heading_ids' ), 12 );
 		add_filter( 'the_content', array( $this, 'add_to_content' ), 20 ); // After blocks, wpautop and shortcodes.
 		add_filter( 'template_include', array( $this, 'classic_template' ) );
+		add_filter( 'body_class', array( $this, 'body_class' ) );
 	}
 
 	/**
-	 * Register the stylesheet. The E-E-A-T section block uses it too.
+	 * Register the stylesheet and the small script (copy link, table of
+	 * contents highlight). The E-E-A-T section block uses the stylesheet too.
 	 *
 	 * @return void
 	 */
@@ -68,17 +86,79 @@ class Frontend extends Api {
 		if ( $accent ) {
 			wp_add_inline_style( self::HANDLE, ':root{--eeat-pt-accent:' . $accent . ';}' );
 		}
+
+		wp_register_script(
+			self::HANDLE,
+			self::asset_url( 'assets/js/frontend.js' ),
+			array(),
+			self::asset_version( 'assets/js/frontend.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_localize_script(
+			self::HANDLE,
+			'eeatPtData',
+			array(
+				'copied' => __( 'Link copied', 'eeat-post-template' ),
+			)
+		);
 	}
 
 	/**
-	 * Load the stylesheet on posts that use the layout.
+	 * Load the stylesheet and script on posts that use the layout.
 	 *
 	 * @return void
 	 */
 	public function enqueue_assets() {
 		if ( is_singular() && Data::is_enabled( get_queried_object_id() ) ) {
 			wp_enqueue_style( self::HANDLE );
+			wp_enqueue_script( self::HANDLE );
 		}
+	}
+
+	/**
+	 * Mark the page when the two-column template is used.
+	 *
+	 * @param string[] $classes Body classes.
+	 * @return string[]
+	 */
+	public function body_class( $classes ) {
+		if ( 'template' === Data::placement() && is_singular() && Data::is_enabled( get_queried_object_id() ) ) {
+			$classes[] = 'eeat-pt-has-layout';
+		}
+		return $classes;
+	}
+
+	/**
+	 * Give the main post's headings ids, so the table of contents can link to them.
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	public function add_heading_ids( $content ) {
+		if ( ! self::get_setting( 'show_toc', 1 ) || ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
+			return $content;
+		}
+		$post_id = get_the_ID();
+		if ( ! $post_id || get_queried_object_id() !== $post_id || ! Data::is_enabled( $post_id ) ) {
+			return $content;
+		}
+
+		$used = array();
+		return (string) preg_replace_callback(
+			'#<h([2-6])(\s[^>]*)?>(.*?)</h\1>#is',
+			static function ( $match ) use ( &$used ) {
+				$attributes = isset( $match[2] ) ? $match[2] : '';
+				$id         = Data::heading_id( $attributes, $match[3], $used );
+				if ( '' === $id || preg_match( '/\sid=/i', $attributes ) ) {
+					return $match[0];
+				}
+				return '<h' . $match[1] . ' id="' . esc_attr( $id ) . '"' . $attributes . '>' . $match[3] . '</h' . $match[1] . '>';
+			},
+			$content
+		);
 	}
 
 	/**
@@ -127,16 +207,25 @@ class Frontend extends Api {
 	}
 
 	/**
-	 * HTML of a group of parts ("top" or "bottom"), or of every part ("all").
+	 * HTML of a group of parts (see GROUPS).
 	 *
 	 * @param string $group   Group name.
 	 * @param int    $post_id Post ID.
 	 * @return string
 	 */
 	public static function render_group( $group, $post_id ) {
-		$parts = 'all' === $group ? self::PARTS : ( isset( self::GROUPS[ $group ] ) ? self::GROUPS[ $group ] : array() );
-		$html  = '';
-		foreach ( $parts as $part ) {
+		if ( ! isset( self::GROUPS[ $group ] ) ) {
+			return '';
+		}
+		if ( 'sidebar' === $group ) {
+			// The table of contents and share buttons stay in view; related posts scroll away.
+			$sticky = self::render_part( 'toc', $post_id, 'sidebar' ) . self::render_part( 'share', $post_id, 'sidebar' );
+			$html   = '' !== $sticky ? '<div class="eeat-pt-sidebar__sticky">' . $sticky . '</div>' : '';
+			return $html . self::render_part( 'related', $post_id, 'sidebar' );
+		}
+
+		$html = '';
+		foreach ( self::GROUPS[ $group ] as $part ) {
 			$html .= self::render_part( $part, $post_id );
 		}
 		return $html;
@@ -147,9 +236,11 @@ class Frontend extends Api {
 	 *
 	 * @param string $part    Part name (see PARTS).
 	 * @param int    $post_id Post ID.
+	 * @param string $context "inline" (in the post column) or "sidebar".
 	 * @return string
 	 */
-	public static function render_part( $part, $post_id ) {
+	public static function render_part( $part, $post_id, $context = 'inline' ) {
+		$part = isset( self::ALIASES[ $part ] ) ? self::ALIASES[ $part ] : $part;
 		if ( ! in_array( $part, self::PARTS, true ) ) {
 			return '';
 		}
@@ -159,9 +250,30 @@ class Frontend extends Api {
 			return '';
 		}
 
-		wp_enqueue_style( self::HANDLE );
+		$args = array(
+			'data'    => $data,
+			'context' => 'sidebar' === $context ? 'sidebar' : 'inline',
+		);
 
-		return self::render_template( 'parts/' . $part . '.php', array( 'data' => $data ) );
+		if ( 'toc' === $part ) {
+			$args['headings'] = Data::headings( $post_id );
+			if ( count( $args['headings'] ) < (int) self::get_setting( 'toc_min', 2 ) ) {
+				return '';
+			}
+		}
+		if ( 'related' === $part ) {
+			$args['posts'] = Data::related( $post_id, (int) self::get_setting( 'related_count', 3 ) );
+			if ( ! $args['posts'] ) {
+				return '';
+			}
+		}
+
+		wp_enqueue_style( self::HANDLE );
+		if ( in_array( $part, array( 'toc', 'share' ), true ) ) {
+			wp_enqueue_script( self::HANDLE );
+		}
+
+		return self::render_template( 'parts/' . $part . '.php', $args );
 	}
 
 	/**
@@ -173,19 +285,40 @@ class Frontend extends Api {
 	 */
 	public static function has_content( $part, array $data ) {
 		switch ( $part ) {
+			case 'header':
+				return true;
+			case 'summary':
+				return (bool) self::get_setting( 'show_summary', 1 ) && '' !== $data['summary'];
 			case 'byline':
 				return (bool) self::get_setting( 'show_byline', 1 ) && ! empty( $data['author'] );
 			case 'author':
 				return (bool) self::get_setting( 'show_author_box', 1 ) && ! empty( $data['author'] );
-			case 'answer':
-				return '' !== $data['answer'];
 			case 'disclosure':
 				return '' !== $data['disclosure'];
 			case 'faq':
 				return ! empty( $data['faq'] );
 			case 'sources':
 				return ! empty( $data['sources'] );
+			case 'toc':
+				return (bool) self::get_setting( 'show_toc', 1 );
+			case 'share':
+				return (bool) self::get_setting( 'show_share', 1 );
+			case 'related':
+				return (bool) self::get_setting( 'show_related', 1 );
 		}
 		return false;
+	}
+
+	/**
+	 * An icon from the core Social Icon block (GPL), e.g. "github", "x", "mail", "chain".
+	 *
+	 * @param string $service Service name.
+	 * @return string SVG markup, or an empty string when the block isn't loaded.
+	 */
+	public static function icon( $service ) {
+		if ( ! function_exists( 'block_core_social_link_get_icon' ) ) {
+			return '';
+		}
+		return (string) block_core_social_link_get_icon( $service );
 	}
 }

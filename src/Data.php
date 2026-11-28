@@ -21,7 +21,7 @@ class Data extends Api {
 	/**
 	 * Post meta keys. The leading underscore hides them from the Custom Fields box.
 	 */
-	const META_ANSWER     = '_eeat_pt_quick_answer';
+	const META_ANSWER     = '_eeat_pt_quick_answer'; // The post's own summary (labelled "Summary" in the editor).
 	const META_DISCLOSURE = '_eeat_pt_disclosure';
 	const META_FAQ        = '_eeat_pt_faq';
 	const META_SOURCES    = '_eeat_pt_sources';
@@ -123,7 +123,7 @@ class Data extends Api {
 			'reading_time' => self::get_setting( 'show_reading_time', 1 ) ? self::reading_time( $post->post_content ) : 0,
 			'author'       => self::person( (int) $post->post_author ),
 			'reviewer'     => $reviewer && $reviewer !== (int) $post->post_author ? self::person( $reviewer ) : null,
-			'answer'       => trim( (string) get_post_meta( $post->ID, self::META_ANSWER, true ) ),
+			'summary'      => self::summary( $post ),
 			'disclosure'   => $disclosure,
 			'faq'          => self::faq( $post->ID ),
 			'sources'      => self::sources( (string) get_post_meta( $post->ID, self::META_SOURCES, true ) ),
@@ -142,6 +142,170 @@ class Data extends Api {
 	}
 
 	/**
+	 * The summary shown under the title: the post's own summary, or else its
+	 * hand-written excerpt. Empty when it has neither (an automatic excerpt
+	 * would only repeat the first paragraph).
+	 *
+	 * @param \WP_Post $post Post.
+	 * @return string
+	 */
+	public static function summary( $post ) {
+		$summary = trim( (string) get_post_meta( $post->ID, self::META_ANSWER, true ) );
+		if ( '' === $summary ) {
+			$summary = trim( wp_strip_all_tags( $post->post_excerpt ) );
+		}
+		return $summary;
+	}
+
+	/**
+	 * The headings of a post for the table of contents, with the id each one
+	 * gets on the page (see Frontend::add_heading_ids(), which uses the same ids).
+	 *
+	 * @param \WP_Post|int $post Post.
+	 * @return array<int, array{level: int, text: string, id: string}>
+	 */
+	public static function headings( $post ) {
+		$post = get_post( $post );
+		if ( ! $post ) {
+			return array();
+		}
+		$max      = '2' === (string) self::get_setting( 'toc_levels', '3' ) ? 2 : 3;
+		$headings = array();
+		$used     = array();
+		if ( preg_match_all( '#<h([2-6])(\s[^>]*)?>(.*?)</h\1>#is', do_blocks( $post->post_content ), $matches, PREG_SET_ORDER ) ) {
+			foreach ( $matches as $match ) {
+				$id = self::heading_id( $match[2], $match[3], $used );
+				if ( (int) $match[1] > $max || '' === $id ) {
+					continue;
+				}
+				$headings[] = array(
+					'level' => (int) $match[1],
+					'text'  => trim( wp_strip_all_tags( $match[3] ) ),
+					'id'    => $id,
+				);
+			}
+		}
+		return $headings;
+	}
+
+	/**
+	 * The id of a heading: its own id attribute, or one made from its text.
+	 * Repeated ids get -2, -3 and so on.
+	 *
+	 * @param string             $attributes The heading's attributes.
+	 * @param string             $inner      The heading's inner HTML.
+	 * @param array<string, int> $used       Ids used so far on the page (updated).
+	 * @return string Empty for a heading without text.
+	 */
+	public static function heading_id( $attributes, $inner, array &$used ) {
+		if ( preg_match( '/\sid=(["\'])(.*?)\1/i', (string) $attributes, $id_match ) ) {
+			$id = $id_match[2];
+		} else {
+			$id = sanitize_title( wp_strip_all_tags( $inner ) );
+			if ( '' === $id ) {
+				return '';
+			}
+			if ( preg_match( '/^\d/', $id ) ) {
+				$id = 'h-' . $id;
+			}
+		}
+		if ( isset( $used[ $id ] ) ) {
+			++$used[ $id ];
+			$id .= '-' . $used[ $id ];
+		} else {
+			$used[ $id ] = 1;
+		}
+		return $id;
+	}
+
+	/**
+	 * Related posts: the newest published posts that share a category.
+	 *
+	 * @param int $post_id Post ID.
+	 * @param int $count   How many.
+	 * @return \WP_Post[]
+	 */
+	public static function related( $post_id, $count ) {
+		$count      = max( 1, min( 8, (int) $count ) );
+		$categories = wp_get_post_categories( $post_id );
+		$args       = array(
+			'post_type'           => get_post_type( $post_id ),
+			'post_status'         => 'publish',
+			'posts_per_page'      => $count + 1, // One extra, as the current post is left out below.
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+		);
+		if ( $categories ) {
+			$args['category__in'] = $categories;
+		}
+
+		/**
+		 * Filters the query for related posts.
+		 *
+		 * @param array $args    WP_Query arguments.
+		 * @param int   $post_id The current post.
+		 */
+		$query = new \WP_Query( apply_filters( 'eeat_pt_related_query', $args, $post_id ) );
+		$posts = array();
+		foreach ( $query->posts as $item ) {
+			if ( $item instanceof \WP_Post && (int) $item->ID !== (int) $post_id ) {
+				$posts[] = $item;
+			}
+		}
+		return array_slice( $posts, 0, $count );
+	}
+
+	/**
+	 * The social network of a profile link, for its icon: a service name of
+	 * the core Social Icon block, or "chain" for any other website.
+	 *
+	 * @param string $url Link.
+	 * @return string
+	 */
+	public static function social_service( $url ) {
+		$host     = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		$host     = (string) preg_replace( '/^(www|m|mobile)\./', '', $host );
+		$services = array(
+			'github.com'             => 'github',
+			'linkedin.com'           => 'linkedin',
+			'x.com'                  => 'x',
+			'twitter.com'            => 'x',
+			'facebook.com'           => 'facebook',
+			'instagram.com'          => 'instagram',
+			'youtube.com'            => 'youtube',
+			'youtu.be'               => 'youtube',
+			'wordpress.org'          => 'wordpress',
+			'profiles.wordpress.org' => 'wordpress',
+			'tiktok.com'             => 'tiktok',
+			'threads.net'            => 'threads',
+			'threads.com'            => 'threads',
+			'bsky.app'               => 'bluesky',
+			'medium.com'             => 'medium',
+			'dribbble.com'           => 'dribbble',
+			'behance.net'            => 'behance',
+			'pinterest.com'          => 'pinterest',
+			'reddit.com'             => 'reddit',
+			'twitch.tv'              => 'twitch',
+			'tumblr.com'             => 'tumblr',
+			'vimeo.com'              => 'vimeo',
+			'mastodon.social'        => 'mastodon',
+			'gitlab.com'             => 'gitlab',
+			'codepen.io'             => 'codepen',
+			'patreon.com'            => 'patreon',
+			'wa.me'                  => 'whatsapp',
+		);
+		if ( isset( $services[ $host ] ) ) {
+			return $services[ $host ];
+		}
+		foreach ( $services as $domain => $service ) {
+			if ( '.' . $domain === substr( $host, -strlen( '.' . $domain ) ) ) {
+				return $service;
+			}
+		}
+		return 'chain';
+	}
+
+	/**
 	 * A plain-text summary of the post: its excerpt, or the start of its content.
 	 *
 	 * Doesn't use get_the_excerpt(): that runs the_content, where this plugin
@@ -151,7 +315,11 @@ class Data extends Api {
 	 * @return string
 	 */
 	public static function excerpt( $post ) {
-		$text = '' !== trim( $post->post_excerpt ) ? $post->post_excerpt : excerpt_remove_blocks( strip_shortcodes( $post->post_content ) );
+		$summary = self::summary( $post );
+		if ( '' !== $summary ) {
+			return $summary;
+		}
+		$text = excerpt_remove_blocks( strip_shortcodes( $post->post_content ) );
 		return wp_trim_words( wp_strip_all_tags( $text ), 55, '…' );
 	}
 

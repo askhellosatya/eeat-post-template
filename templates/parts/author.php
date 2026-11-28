@@ -1,6 +1,6 @@
 <?php
 /**
- * Author box: photo, name, job title, credentials, bio, expertise and profile links.
+ * Author box: photo, name, job title, credentials, bio, expertise and social icons.
  *
  * Override: copy to <theme>/eeat-post-template/parts/author.php.
  *
@@ -10,6 +10,7 @@
  */
 
 use HelloSatya\EEATPostTemplate\Data;
+use HelloSatya\EEATPostTemplate\Frontend\Frontend;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -42,18 +43,38 @@ $eeat_pt_heading_id = 'eeat-pt-author-' . (int) $args['data']['post_id'];
 				<?php endforeach; ?>
 			</p>
 		<?php endif; ?>
-		<ul class="eeat-pt-author__links">
-			<?php foreach ( $eeat_pt_author['profiles'] as $eeat_pt_profile ) : ?>
-				<li><a href="<?php echo esc_url( $eeat_pt_profile ); ?>" rel="me"><?php echo esc_html( Data::url_label( $eeat_pt_profile ) ); ?></a></li>
-			<?php endforeach; ?>
-			<li>
-				<a href="<?php echo esc_url( $eeat_pt_author['archive_url'] ); ?>">
+		<?php
+		$eeat_pt_links = $eeat_pt_author['profiles'];
+		if ( '' !== $eeat_pt_author['website'] ) {
+			array_unshift( $eeat_pt_links, $eeat_pt_author['website'] );
+		}
+		$eeat_pt_links = array_values( array_unique( $eeat_pt_links ) );
+		?>
+		<?php if ( $eeat_pt_links ) : ?>
+			<ul class="eeat-pt-author__social">
+				<?php foreach ( $eeat_pt_links as $eeat_pt_link ) : ?>
 					<?php
-					/* translators: %s: author name. */
-					echo esc_html( sprintf( __( 'More posts by %s', 'eeat-post-template' ), $eeat_pt_author['name'] ) );
+					$eeat_pt_service = Data::social_service( $eeat_pt_link );
+					$eeat_pt_label   = $eeat_pt_link === $eeat_pt_author['website']
+						? __( 'Website', 'eeat-post-template' )
+						: Data::url_label( $eeat_pt_link );
 					?>
-				</a>
-			</li>
-		</ul>
+					<li>
+						<a class="eeat-pt-icon-button eeat-pt-icon-button--<?php echo esc_attr( $eeat_pt_service ); ?>" href="<?php echo esc_url( $eeat_pt_link ); ?>" rel="me noopener" target="_blank" title="<?php echo esc_attr( $eeat_pt_label ); ?>">
+							<?php echo wp_kses( Frontend::icon( $eeat_pt_service ), Frontend::allowed_html() ); ?>
+							<span class="screen-reader-text"><?php echo esc_html( $eeat_pt_label ); ?></span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+		<p class="eeat-pt-author__more">
+			<a href="<?php echo esc_url( $eeat_pt_author['archive_url'] ); ?>">
+				<?php
+				/* translators: %s: author name. */
+				echo esc_html( sprintf( __( 'More posts by %s', 'eeat-post-template' ), $eeat_pt_author['name'] ) );
+				?>
+			</a>
+		</p>
 	</div>
 </section>

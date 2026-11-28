@@ -80,9 +80,9 @@ class PostFields extends Api {
 			</p>
 
 			<p class="eeat-pt-box__field">
-				<label for="eeat-pt-answer"><strong><?php esc_html_e( 'Quick answer', 'eeat-post-template' ); ?></strong></label>
-				<textarea id="eeat-pt-answer" name="eeat_pt_answer" rows="3" class="widefat"><?php echo esc_textarea( $answer ); ?></textarea>
-				<span class="description"><?php esc_html_e( 'Two or three sentences that answer the post\'s main question. Shown in a box at the top.', 'eeat-post-template' ); ?></span>
+				<label for="eeat-pt-answer"><strong><?php esc_html_e( 'Summary', 'eeat-post-template' ); ?></strong></label>
+				<textarea id="eeat-pt-answer" name="eeat_pt_answer" rows="3" class="widefat" placeholder="<?php echo esc_attr( wp_strip_all_tags( $post->post_excerpt ) ); ?>"><?php echo esc_textarea( $answer ); ?></textarea>
+				<span class="description"><?php esc_html_e( 'One or two sentences under the title that answer the post\'s main question. Leave empty to use the excerpt.', 'eeat-post-template' ); ?></span>
 			</p>
 
 			<p class="eeat-pt-box__field">

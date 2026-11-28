@@ -103,9 +103,6 @@ class Schema extends Api {
 		if ( '' !== $data['image'] ) {
 			$article['image'] = $data['image'];
 		}
-		if ( '' !== $data['answer'] ) {
-			$article['abstract'] = $data['answer'];
-		}
 		if ( ! empty( $data['sources'] ) ) {
 			$article['citation'] = array_map(
 				static function ( $source ) {
