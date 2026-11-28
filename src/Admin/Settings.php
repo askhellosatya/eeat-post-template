@@ -63,10 +63,10 @@ class Settings extends Api {
 						'description' => __( 'Replace the single post template uses the plugin\'s two-column layout: the post on the left, and a sticky table of contents, share buttons and related posts on the right. Inside the post content keeps your theme\'s layout and adds the parts before and after the text.', 'eeat-post-template' ),
 					),
 					'image_position'    => array(
-						'type'    => 'select',
-						'label'   => __( 'Featured image', 'eeat-post-template' ),
-						'default' => 'below',
-						'options' => array(
+						'type'        => 'select',
+						'label'       => __( 'Featured image', 'eeat-post-template' ),
+						'default'     => 'below',
+						'options'     => array(
 							'below' => __( 'Below the title, summary and author', 'eeat-post-template' ),
 							'above' => __( 'Above the title', 'eeat-post-template' ),
 							'none'  => __( 'Don\'t show it', 'eeat-post-template' ),

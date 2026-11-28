@@ -298,7 +298,8 @@ class Data extends Api {
 			return $services[ $host ];
 		}
 		foreach ( $services as $domain => $service ) {
-			if ( '.' . $domain === substr( $host, -strlen( '.' . $domain ) ) ) {
+			$suffix = '.' . $domain;
+			if ( substr( $host, -strlen( $suffix ) ) === $suffix ) {
 				return $service;
 			}
 		}

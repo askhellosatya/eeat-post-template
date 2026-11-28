@@ -63,7 +63,7 @@ class DataTest extends TestCase {
 		$this->assertSame( 'github', Data::social_service( 'https://github.com/asha' ) );
 		$this->assertSame( 'x', Data::social_service( 'https://twitter.com/asha' ) );
 		$this->assertSame( 'linkedin', Data::social_service( 'https://www.linkedin.com/in/asha' ) );
-		$this->assertSame( 'wordpress', Data::social_service( 'https://profiles.wordpress.org/asha/' ) );
+		$this->assertSame( 'wordpress', Data::social_service( 'https://profiles.wordpress.org/asha/' ) ); // phpcs:ignore WordPress.WP.CapitalPDangit -- A service name.
 		$this->assertSame( 'chain', Data::social_service( 'https://asha.example/' ) );
 	}
 

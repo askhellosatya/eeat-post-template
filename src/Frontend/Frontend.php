@@ -149,13 +149,13 @@ class Frontend extends Api {
 		$used = array();
 		return (string) preg_replace_callback(
 			'#<h([2-6])(\s[^>]*)?>(.*?)</h\1>#is',
-			static function ( $match ) use ( &$used ) {
-				$attributes = isset( $match[2] ) ? $match[2] : '';
-				$id         = Data::heading_id( $attributes, $match[3], $used );
+			static function ( $found ) use ( &$used ) {
+				$attributes = (string) $found[2];
+				$id         = Data::heading_id( $attributes, $found[3], $used );
 				if ( '' === $id || preg_match( '/\sid=/i', $attributes ) ) {
-					return $match[0];
+					return $found[0];
 				}
-				return '<h' . $match[1] . ' id="' . esc_attr( $id ) . '"' . $attributes . '>' . $match[3] . '</h' . $match[1] . '>';
+				return '<h' . $found[1] . ' id="' . esc_attr( $id ) . '"' . $attributes . '>' . $found[3] . '</h' . $found[1] . '>';
 			},
 			$content
 		);
