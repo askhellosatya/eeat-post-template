@@ -4,7 +4,7 @@ Tags: author box, table of contents, faq schema, single post template, eeat
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -141,6 +141,11 @@ This plugin does not connect to any external service by itself.
 * Share buttons are plain links to X, LinkedIn, Facebook, WhatsApp and email. No data is sent to these services unless a visitor clicks a button, which opens that service's share page with the post's title and link. See each service's terms and privacy policy: [X](https://x.com/en/privacy), [LinkedIn](https://www.linkedin.com/legal/privacy-policy), [Facebook](https://www.facebook.com/privacy/policy/), [WhatsApp](https://www.whatsapp.com/legal/privacy-policy).
 
 == Changelog ==
+
+= 1.2.0 =
+
+* Redesign the single post template: summary and author details under the title, featured image above or below, sticky table of contents, share buttons and related posts (#7)
+* Show social icons for the author's profile links in the author box (#8)
 
 = 1.1.0 =
 
