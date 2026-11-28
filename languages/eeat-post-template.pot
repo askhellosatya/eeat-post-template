@@ -1,0 +1,235 @@
+# Copyright (C) 2026 Satyam Vishwakarma
+# This file is distributed under the GPL-3.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: EEAT Post Template 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/eeat-post-template\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-28T17:26:39+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: eeat-post-template\n"
+
+#. Plugin Name of the plugin
+#: eeat-post-template.php
+#: src/Admin/Settings.php:140
+#: src/Admin/Settings.php:141
+msgid "EEAT Post Template"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: eeat-post-template.php
+msgid "https://github.com/askhellosatya/eeat-post-template"
+msgstr ""
+
+#. Description of the plugin
+#: eeat-post-template.php
+msgid "A writer-friendly single post template that adds E-E-A-T signals: author byline, quick answer, disclosure, FAQ, author bio and schema."
+msgstr ""
+
+#. Author of the plugin
+#: eeat-post-template.php
+msgid "Satyam Vishwakarma"
+msgstr ""
+
+#. Author URI of the plugin
+#: eeat-post-template.php
+msgid "https://hellosatya.com"
+msgstr ""
+
+#: build/interactive/render.php:53
+#: templates/items-list.php:23
+msgid "No items yet."
+msgstr ""
+
+#: build/interactive/render.php:56
+msgid "Filter items"
+msgstr ""
+
+#: build/interactive/render.php:57
+msgid "Type to filter…"
+msgstr ""
+
+#: build/interactive/render.php:72
+msgid "No items match."
+msgstr ""
+
+#: src/Admin/Admin.php:56
+#: build/example/index.js:1
+#: build/interactive/index.js:1
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Settings.php:51
+msgid "General"
+msgstr ""
+
+#: src/Admin/Settings.php:52
+msgid "How items are listed by the shortcode and the block."
+msgstr ""
+
+#: src/Admin/Settings.php:56
+msgid "Items per page"
+msgstr ""
+
+#: src/Admin/Settings.php:63
+#: build/example/index.js:1
+msgid "Layout"
+msgstr ""
+
+#: src/Admin/Settings.php:66
+#: build/example/index.js:1
+msgid "Grid"
+msgstr ""
+
+#: src/Admin/Settings.php:67
+#: build/example/index.js:1
+msgid "List"
+msgstr ""
+
+#: src/Admin/Settings.php:72
+msgid "Accent colour"
+msgstr ""
+
+#: src/Admin/Settings.php:77
+msgid "Load more button"
+msgstr ""
+
+#: src/Admin/Settings.php:78
+msgid "Show a button that loads the next page without reloading (REST API)."
+msgstr ""
+
+#: src/Admin/Settings.php:84
+msgid "Advanced"
+msgstr ""
+
+#: src/Admin/Settings.php:88
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: src/Admin/Settings.php:89
+msgid "When the plugin is deleted, also delete its settings, items and database table."
+msgstr ""
+
+#: src/Admin/Settings.php:403
+msgid "You can use:"
+msgstr ""
+
+#: src/Frontend/Frontend.php:56
+msgid "Loading…"
+msgstr ""
+
+#: src/Frontend/Frontend.php:57
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: src/PostTypes/Example.php:52
+msgid "Items"
+msgstr ""
+
+#: src/PostTypes/Example.php:53
+msgid "Item"
+msgstr ""
+
+#: src/PostTypes/Example.php:54
+msgid "Add new item"
+msgstr ""
+
+#: src/PostTypes/Example.php:55
+msgid "Edit item"
+msgstr ""
+
+#: src/PostTypes/Example.php:56
+msgid "All items"
+msgstr ""
+
+#: src/PostTypes/Example.php:57
+msgid "Search items"
+msgstr ""
+
+#: src/PostTypes/Example.php:58
+msgid "No items found."
+msgstr ""
+
+#: src/PostTypes/Example.php:74
+msgid "Item categories"
+msgstr ""
+
+#: src/PostTypes/Example.php:75
+msgid "Item category"
+msgstr ""
+
+#: src/PostTypes/Example.php:122
+msgid "Image"
+msgstr ""
+
+#: src/Rest.php:66
+msgid "Page number."
+msgstr ""
+
+#: src/Rest.php:72
+msgid "Items per page."
+msgstr ""
+
+#: src/Rest.php:153
+msgid "The items rendered with templates/item.php."
+msgstr ""
+
+#: templates/items-list.php:40
+msgid "Load more"
+msgstr ""
+
+#: build/example/index.js:1
+#: build/interactive/index.js:1
+msgid "Number of items"
+msgstr ""
+
+#: build/example/block.json
+msgctxt "block title"
+msgid "Latest items"
+msgstr ""
+
+#: build/example/block.json
+msgctxt "block description"
+msgid "Shows the latest items. Rendered in PHP (render.php), so it always shows current content."
+msgstr ""
+
+#: build/example/block.json
+#: build/interactive/block.json
+msgctxt "block keyword"
+msgid "items"
+msgstr ""
+
+#: build/example/block.json
+msgctxt "block keyword"
+msgid "list"
+msgstr ""
+
+#: build/interactive/block.json
+msgctxt "block title"
+msgid "Items with live filter"
+msgstr ""
+
+#: build/interactive/block.json
+msgctxt "block description"
+msgid "Lists the latest items with a search box that filters them as you type. Uses the Interactivity API: rendered in PHP, made interactive with data-wp-* directives."
+msgstr ""
+
+#: build/interactive/block.json
+msgctxt "block keyword"
+msgid "filter"
+msgstr ""
+
+#: build/interactive/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr ""
+
+#: build/interactive/block.json
+msgctxt "block keyword"
+msgid "interactivity"
+msgstr ""

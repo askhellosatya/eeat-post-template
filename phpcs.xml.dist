@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<ruleset name="WordPress Plugin Boilerplate">
+	<description>Coding standards for this plugin. Rename the prefixes and text domain when you start a new plugin.</description>
+
+	<file>.</file>
+
+	<exclude-pattern type="relative">^vendor/*</exclude-pattern>
+	<exclude-pattern type="relative">^node_modules/*</exclude-pattern>
+	<exclude-pattern type="relative">^build/*</exclude-pattern>
+	<exclude-pattern type="relative">^release/*</exclude-pattern>
+	<!-- Claude Code skills and worktrees (copies of this repo), not part of it. -->
+	<!-- type="relative" anchors each pattern to this folder: an absolute-path
+	     pattern like /.claude/* would hide every file when the repo itself is
+	     checked out inside a .claude/ folder (Claude Code worktrees). -->
+	<exclude-pattern type="relative">^\.claude/*</exclude-pattern>
+	<!-- Pre-submission test scripts run in WordPress Playground, not plugin code. -->
+	<exclude-pattern type="relative">^bin/presubmit/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+	<arg name="cache" value=".phpcs.cache"/>
+
+	<!-- Minimum versions: keep in sync with the plugin header and readme.txt. -->
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_wp_version" value="6.5"/>
+
+	<rule ref="WordPress"/>
+
+	<!-- src/ and tests/ use one class per file named after the class (autoloaded). -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>/src/*</exclude-pattern>
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+
+	<!-- Test method names describe the test; no doc comment needed. -->
+	<rule ref="Squiz.Commenting.FunctionComment.Missing">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<!-- An "Example: <name>" marker above a test method is not its doc comment. -->
+	<rule ref="Squiz.Commenting.FunctionComment.WrongStyle">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting.FileComment.Missing">
+		<exclude-pattern>/tests/bootstrap.php</exclude-pattern>
+		<exclude-pattern>/tests/Integration/bootstrap.php</exclude-pattern>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="eeat-post-template"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>/tests/*</exclude-pattern>
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="eeat_pt"/>
+				<element value="HelloSatya\EEATPostTemplate"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

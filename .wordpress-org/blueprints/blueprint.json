@@ -1,0 +1,40 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "EEAT Post Template demo",
+		"description": "Installs the latest release with sample items and a demo page.",
+		"author": "wpgenius"
+	},
+	"landingPage": "/plugin-demo/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/askhellosatya/eeat-post-template/releases/latest/download/eeat-post-template.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "EEAT Post Template demo",
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; for ( $i = 1; $i <= 8; $i++ ) { wp_insert_post( array( 'post_type' => 'eeat_pt_item', 'post_status' => 'publish', 'post_title' => 'Sample item ' . $i, 'post_excerpt' => 'A short description of sample item ' . $i . '.', 'post_content' => 'Content of sample item ' . $i . '.' ) ); } wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'plugin-demo', 'post_title' => 'Plugin demo', 'post_content' => \"<!-- wp:paragraph --><p>The <code>[[eeat_pt_items]]</code> shortcode, with a Load more button that reads a REST API route:</p><!-- /wp:paragraph -->\\n<!-- wp:shortcode -->[eeat_pt_items per_page=\\\"3\\\"]<!-- /wp:shortcode -->\\n<!-- wp:paragraph --><p>The Latest items block:</p><!-- /wp:paragraph -->\\n<!-- wp:eeat-post-template/example {\\\"count\\\":4} /-->\\n<!-- wp:paragraph --><p>The Items with live filter block (Interactivity API): type to filter.</p><!-- /wp:paragraph -->\\n<!-- wp:eeat-post-template/interactive /-->\\n<!-- wp:paragraph --><p>Settings: Settings → EEAT Post Template. Items: Items in the admin menu.</p><!-- /wp:paragraph -->\" ) ); flush_rewrite_rules();"
+		}
+	]
+}

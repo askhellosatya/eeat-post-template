@@ -1,0 +1,39 @@
+/* Front end: [eeat_pt_items] shortcode.
+ * --eeat-pt-accent comes from the settings. */
+.eeat-pt-items__list--grid {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+
+.eeat-pt-items__list--list .eeat-pt-item {
+	border-bottom: 1px solid #ddd;
+	padding: 1rem 0;
+}
+
+.eeat-pt-item img {
+	display: block;
+	height: auto;
+	max-width: 100%;
+}
+
+.eeat-pt-item__title a {
+	color: var(--eeat-pt-accent, #2271b1);
+	text-decoration: none;
+}
+
+.eeat-pt-items__more {
+	background: var(--eeat-pt-accent, #2271b1);
+	border: 0;
+	border-radius: 4px;
+	color: #fff;
+	cursor: pointer;
+	display: block;
+	margin: 2rem auto 0;
+	padding: 0.75em 1.5em;
+}
+
+.eeat-pt-items__more[disabled] {
+	cursor: wait;
+	opacity: 0.6;
+}
