@@ -4,7 +4,7 @@ Tags: eeat, author bio, schema, single post, faq
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -83,6 +83,11 @@ See `THIRD-PARTY-NOTICES.txt` in the plugin folder: it lists any bundled librari
 This plugin does not connect to any external service. Author photos use WordPress's own avatar function, which loads them from Gravatar unless your site uses another avatar source.
 
 == Changelog ==
+
+= 1.1.0 =
+
+* Add an E-E-A-T single post layout: author byline, quick answer, disclosure, FAQ, sources and author box (#3)
+* Add Article, Person and FAQPage schema to posts (#4)
 
 = 1.0.0 =
 
