@@ -77,10 +77,13 @@ $eeat_pt_format = get_option( 'date_format' );
 						if ( '' !== $eeat_pt_reviewer['job_title'] ) {
 							$eeat_pt_name .= ', ' . esc_html( $eeat_pt_reviewer['job_title'] );
 						}
-						printf(
-							/* translators: %s: name of the person who reviewed the post, with their job title. */
-							esc_html__( 'Reviewed by %s', 'hs-eeat-single-post-template' ),
-							$eeat_pt_name // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+						echo wp_kses(
+							sprintf(
+								/* translators: %s: name of the person who reviewed the post, with their job title. */
+								__( 'Reviewed by %s', 'hs-eeat-single-post-template' ),
+								$eeat_pt_name
+							),
+							array( 'a' => array( 'href' => true ) )
 						);
 						?>
 					</span>
