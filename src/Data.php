@@ -223,7 +223,7 @@ class Data extends Api {
 			if ( false !== strpos( $line, '|' ) ) {
 				list( $title, $url ) = array_map( 'trim', explode( '|', $line, 2 ) );
 			}
-			$url = esc_url_raw( $url, array( 'http', 'https' ) );
+			$url = self::clean_url( $url );
 			if ( '' === $url ) {
 				continue;
 			}
@@ -244,7 +244,7 @@ class Data extends Api {
 	public static function urls( $text ) {
 		$urls = array();
 		foreach ( (array) preg_split( '/\R/', $text ) as $line ) {
-			$url = esc_url_raw( trim( $line ), array( 'http', 'https' ) );
+			$url = self::clean_url( (string) $line );
 			if ( '' !== $url ) {
 				$urls[] = $url;
 			}
@@ -259,7 +259,31 @@ class Data extends Api {
 	 * @return string[]
 	 */
 	public static function split_list( $text ) {
-		return array_values( array_filter( array_map( 'trim', explode( ',', $text ) ), 'strlen' ) );
+		return array_values(
+			array_filter(
+				array_map( 'trim', explode( ',', $text ) ),
+				static function ( $item ) {
+					return '' !== $item;
+				}
+			)
+		);
+	}
+
+	/**
+	 * A clean http(s) link, or an empty string for anything else.
+	 *
+	 * esc_url_raw() alone would turn plain text such as "my site" into
+	 * "http://my%20site", so the text must already look like a link.
+	 *
+	 * @param string $url Text to check.
+	 * @return string
+	 */
+	public static function clean_url( $url ) {
+		$url = trim( $url );
+		if ( ! preg_match( '#^https?://[^\s/$.?\#][^\s]*$#i', $url ) ) {
+			return '';
+		}
+		return esc_url_raw( $url, array( 'http', 'https' ) );
 	}
 
 	/**
