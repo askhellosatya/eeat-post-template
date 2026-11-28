@@ -140,6 +140,15 @@ This plugin does not connect to any external service by itself.
 * Author photos use WordPress's own avatar function, which loads them from Gravatar unless your site uses another avatar source.
 * Share buttons are plain links to X, LinkedIn, Facebook, WhatsApp and email. No data is sent to these services unless a visitor clicks a button, which opens that service's share page with the post's title and link. See each service's terms and privacy policy: [X](https://x.com/en/privacy), [LinkedIn](https://www.linkedin.com/legal/privacy-policy), [Facebook](https://www.facebook.com/privacy/policy/), [WhatsApp](https://www.whatsapp.com/legal/privacy-policy).
 
+== Screenshots ==
+
+1. The single post template: title, summary, author details and featured image, with a sticky table of contents, share buttons and related posts.
+2. FAQ, sources and the author box with credentials, expertise and social icons, beside the sticky sidebar.
+3. On phones: one column, with the table of contents folded into the top of the post, then the author box and share buttons.
+4. The E-E-A-T details box under the post editor: summary, disclosure and FAQ.
+5. Author expertise fields in the user profile: job title, credentials, expertise and profile links.
+6. The settings page.
+
 == Changelog ==
 
 = 1.3.1 =
