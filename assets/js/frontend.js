@@ -27,6 +27,27 @@
 		return;
 	}
 
+	// When the sticky sidebar scrolls on its own, keep the current entry visible
+	// (scrollIntoView() would scroll the page too).
+	const keepInView = function ( link ) {
+		const box = link.closest( '.eeat-pt-sidebar__sticky' );
+		if ( ! box || box.scrollHeight <= box.clientHeight ) {
+			return;
+		}
+		const top =
+			link.getBoundingClientRect().top -
+			box.getBoundingClientRect().top +
+			box.scrollTop;
+		if ( top < box.scrollTop ) {
+			box.scrollTop = top - 16;
+		} else if (
+			top + link.offsetHeight >
+			box.scrollTop + box.clientHeight
+		) {
+			box.scrollTop = top + link.offsetHeight - box.clientHeight + 16;
+		}
+	};
+
 	const byId = {};
 	links.forEach( function ( link ) {
 		byId[ decodeURIComponent( link.hash.slice( 1 ) ) ] = link;
@@ -42,6 +63,7 @@
 					link.removeAttribute( 'aria-current' );
 				} );
 				byId[ entry.target.id ].setAttribute( 'aria-current', 'true' );
+				keepInView( byId[ entry.target.id ] );
 			} );
 		},
 		{ rootMargin: '0px 0px -70% 0px' }
