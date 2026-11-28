@@ -12,33 +12,65 @@ A writer-friendly single post template that adds E-E-A-T signals: author byline,
 
 == Description ==
 
-EEAT Post Template gives your blog posts a clean, writer-friendly single post layout built around E-E-A-T: experience, expertise, authoritativeness and trust.
+EEAT Post Template gives your blog posts a clean, writer-friendly layout built around E-E-A-T: experience, expertise, authoritativeness and trust.
 
-Readers and search engines see who wrote the post, why they can be trusted, and when it was last checked. Writers fill in a few simple fields; the template does the rest.
+Readers and search engines see who wrote the post, why they can be trusted, and when it was last checked. Writers fill in a few plain fields under the editor; the plugin does the rest.
 
-This first release is the plugin's foundation: the settings page, the plugin structure and the release tooling. The post template itself (author byline with credentials, published and updated dates, quick answer box, disclosure notice, FAQ, author bio box and Article, Person and FAQPage schema) follows in the next release.
+= What each post gets =
+
+* **Author byline:** photo, name, job title, published and updated dates, reading time, who reviewed the post, and a link to your editorial policy.
+* **Quick answer:** a short box at the top that answers the post's main question.
+* **Disclosure:** sponsorships, affiliate links or free products, per post or a default for the whole site.
+* **FAQ:** question and answer pairs after the post.
+* **Sources:** the references you used, as a numbered list.
+* **Author box:** bio, credentials, expertise and profile links.
+* **Schema:** BlogPosting, Person (with job title, expertise and profile links), publisher, reviewer and FAQPage, as JSON-LD. Set to Automatic, it steps aside when Yoast SEO, Rank Math, All in One SEO, SEOPress or The SEO Framework already add schema.
+
+= Works with your theme =
+
+Choose the placement under Settings → EEAT Post Template:
+
+* **Inside the post content** (default): keeps your theme's layout and adds the parts before and after the text. Works with every theme.
+* **Replace the single post template:** a focused single post layout. Classic themes use the plugin's template between your theme's header and footer; block themes get a "Single post with E-E-A-T" template you can edit in the Site Editor (WordPress 6.7 or later).
+* **Only where I add the block:** place the E-E-A-T section block yourself, in a post or in a template.
+
+Any post can go back to the theme's normal layout with one tick.
 
 == Installation ==
 
 1. Upload the plugin folder to `/wp-content/plugins/`, or install the zip from Plugins → Add New → Upload.
 2. Activate the plugin on the Plugins screen.
-3. Go to Settings → EEAT Post Template.
+3. Fill in your job title, credentials, expertise and profile links under Users → Profile.
+4. Edit a post and fill in the "E-E-A-T details" box under the editor.
+5. Optional: choose the placement and your editorial policy page under Settings → EEAT Post Template.
 
 == Frequently Asked Questions ==
 
 = Does it replace my theme's single post template? =
 
-That is what the plugin is for. You will be able to switch the template on or off in the settings, so your theme's own layout is always one click away.
+Only if you choose "Replace the single post template" in the settings. By default it keeps your theme's layout and adds the parts inside the post content.
 
-= How do I change a template? =
+= Will I get duplicate schema with my SEO plugin? =
 
-Copy a file from the plugin's `templates/` folder to `wp-content/themes/<your-theme>/eeat-post-template/` and edit the copy.
+No. With the default "Automatic" setting the plugin adds no schema when a known SEO plugin is active. Choose "Always" or "Never" to decide yourself.
+
+= Where does the author's photo and bio come from? =
+
+The photo is the WordPress avatar (Gravatar, or an avatar plugin). The bio is the Biographical Info field of the user's profile.
+
+= Can I change how a part looks? =
+
+Copy a file from the plugin's `templates/` folder to `wp-content/themes/<your-theme>/eeat-post-template/` (keeping the `parts/` folder) and edit the copy. The accent colour is in the settings.
+
+= Can I use it on pages or custom post types? =
+
+Yes, with the `eeat_pt_post_types` filter, for example `add_filter( 'eeat_pt_post_types', fn( $types ) => array( 'post', 'guide' ) );`.
 
 = Is my data deleted when I delete the plugin? =
 
 Only if "Delete data on uninstall" is ticked in the settings.
 
-= Where is the source code of the block scripts? =
+= Where is the source code of the block script? =
 
 The JavaScript in `build/` is compiled. Its source is in the `blocks/` folder of the [GitHub repository](https://github.com/askhellosatya/eeat-post-template); `npm install && npm run build` compiles it again.
 
@@ -48,7 +80,7 @@ See `THIRD-PARTY-NOTICES.txt` in the plugin folder: it lists any bundled librari
 
 == External services ==
 
-This plugin does not connect to any external service.
+This plugin does not connect to any external service. Author photos use WordPress's own avatar function, which loads them from Gravatar unless your site uses another avatar source.
 
 == Changelog ==
 

@@ -112,7 +112,6 @@ class Installer extends Api {
 	private static function activate_site() {
 		add_option( self::OPTION, Admin\Settings::defaults() ); // Does nothing if settings exist.
 
-		PostTypes\PostTypes::register_all();
 		flush_rewrite_rules();
 	}
 }

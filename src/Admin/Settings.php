@@ -47,36 +47,104 @@ class Settings extends Api {
 	 */
 	public static function fields() {
 		$sections = array(
-			'general'  => array(
-				'title'       => __( 'General', 'eeat-post-template' ),
-				'description' => __( 'How items are listed by the shortcode and the block.', 'eeat-post-template' ),
+			'layout'   => array(
+				'title'       => __( 'Post layout', 'eeat-post-template' ),
+				'description' => __( 'Where the E-E-A-T parts appear on single posts, and which ones show.', 'eeat-post-template' ),
 				'fields'      => array(
-					'items_per_page' => array(
-						'type'    => 'number',
-						'label'   => __( 'Items per page', 'eeat-post-template' ),
-						'default' => 6,
-						'min'     => 1,
-						'max'     => 50,
-					),
-					'layout'         => array(
-						'type'    => 'select',
-						'label'   => __( 'Layout', 'eeat-post-template' ),
-						'default' => 'grid',
-						'options' => array(
-							'grid' => __( 'Grid', 'eeat-post-template' ),
-							'list' => __( 'List', 'eeat-post-template' ),
+					'placement'         => array(
+						'type'        => 'select',
+						'label'       => __( 'Placement', 'eeat-post-template' ),
+						'default'     => 'auto',
+						'options'     => array(
+							'auto'     => __( 'Inside the post content (works with every theme)', 'eeat-post-template' ),
+							'template' => __( 'Replace the single post template', 'eeat-post-template' ),
+							'manual'   => __( 'Only where I add the E-E-A-T section block', 'eeat-post-template' ),
 						),
+						'description' => __( 'Inside the post content keeps your theme\'s layout and adds the byline, quick answer and disclosure above the text, and the FAQ, sources and author box below it. Replace the single post template uses the plugin\'s own clean layout instead.', 'eeat-post-template' ),
 					),
-					'accent_color'   => array(
+					'show_byline'       => array(
+						'type'        => 'checkbox',
+						'label'       => __( 'Author byline', 'eeat-post-template' ),
+						'description' => __( 'Show the author, their job title, the dates and who reviewed the post.', 'eeat-post-template' ),
+						'default'     => 1,
+					),
+					'show_reading_time' => array(
+						'type'        => 'checkbox',
+						'label'       => __( 'Reading time', 'eeat-post-template' ),
+						'description' => __( 'Show an estimated reading time in the byline.', 'eeat-post-template' ),
+						'default'     => 1,
+					),
+					'show_updated'      => array(
+						'type'        => 'checkbox',
+						'label'       => __( 'Updated date', 'eeat-post-template' ),
+						'description' => __( 'Show when the post was last updated, if that was at least a day after it was published.', 'eeat-post-template' ),
+						'default'     => 1,
+					),
+					'show_author_box'   => array(
+						'type'        => 'checkbox',
+						'label'       => __( 'Author box', 'eeat-post-template' ),
+						'description' => __( 'Show the author\'s bio, expertise and profile links after the post.', 'eeat-post-template' ),
+						'default'     => 1,
+					),
+					'accent_color'      => array(
 						'type'    => 'color',
 						'label'   => __( 'Accent colour', 'eeat-post-template' ),
-						'default' => '#2271b1',
+						'default' => '#1d4ed8',
 					),
-					'show_load_more' => array(
-						'type'        => 'checkbox',
-						'label'       => __( 'Load more button', 'eeat-post-template' ),
-						'description' => __( 'Show a button that loads the next page without reloading (REST API).', 'eeat-post-template' ),
-						'default'     => 1,
+				),
+			),
+			'trust'    => array(
+				'title'       => __( 'Trust', 'eeat-post-template' ),
+				'description' => __( 'Site-wide details that tell readers how you work.', 'eeat-post-template' ),
+				'fields'      => array(
+					'editorial_url'      => array(
+						'type'        => 'url',
+						'label'       => __( 'Editorial policy page', 'eeat-post-template' ),
+						'description' => __( 'Link to a page that explains how you research, write and update posts. Leave empty to hide the link.', 'eeat-post-template' ),
+						'default'     => '',
+						'placeholder' => 'https://',
+					),
+					'editorial_label'    => array(
+						'type'    => 'text',
+						'label'   => __( 'Editorial policy link text', 'eeat-post-template' ),
+						'default' => __( 'How we write and review posts', 'eeat-post-template' ),
+					),
+					'default_disclosure' => array(
+						'type'        => 'textarea',
+						'label'       => __( 'Default disclosure', 'eeat-post-template' ),
+						'description' => __( 'Shown on every post that has no disclosure of its own, for example an affiliate notice. Leave empty to show none.', 'eeat-post-template' ),
+						'default'     => '',
+					),
+				),
+			),
+			'schema'   => array(
+				'title'       => __( 'Schema', 'eeat-post-template' ),
+				'description' => __( 'Structured data (JSON-LD) that tells search engines who wrote the post: BlogPosting, Person and, when the post has an FAQ, FAQPage.', 'eeat-post-template' ),
+				'fields'      => array(
+					'schema'         => array(
+						'type'    => 'select',
+						'label'   => __( 'Output schema', 'eeat-post-template' ),
+						'default' => 'auto',
+						'options' => array(
+							'auto' => __( 'Automatic: skip when an SEO plugin already adds schema', 'eeat-post-template' ),
+							'on'   => __( 'Always', 'eeat-post-template' ),
+							'off'  => __( 'Never', 'eeat-post-template' ),
+						),
+					),
+					'publisher_type' => array(
+						'type'    => 'select',
+						'label'   => __( 'Publisher', 'eeat-post-template' ),
+						'default' => 'Organization',
+						'options' => array(
+							'Organization' => __( 'A business or organisation', 'eeat-post-template' ),
+							'Person'       => __( 'A person', 'eeat-post-template' ),
+						),
+					),
+					'publisher_name' => array(
+						'type'        => 'text',
+						'label'       => __( 'Publisher name', 'eeat-post-template' ),
+						'description' => __( 'Leave empty to use the site title. The site icon is used as the logo.', 'eeat-post-template' ),
+						'default'     => '',
 					),
 				),
 			),
@@ -86,7 +154,7 @@ class Settings extends Api {
 					'delete_data' => array(
 						'type'        => 'checkbox',
 						'label'       => __( 'Delete data on uninstall', 'eeat-post-template' ),
-						'description' => __( 'When the plugin is deleted, also delete its settings, items and database table.', 'eeat-post-template' ),
+						'description' => __( 'When the plugin is deleted, also delete its settings, the E-E-A-T details of every post and the author profile fields.', 'eeat-post-template' ),
 						'default'     => 0,
 					),
 				),

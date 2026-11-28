@@ -8,7 +8,7 @@
 namespace HelloSatya\EEATPostTemplate\Admin;
 
 use HelloSatya\EEATPostTemplate\Api;
-use HelloSatya\EEATPostTemplate\PostTypes\Example;
+use HelloSatya\EEATPostTemplate\Data;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,17 +32,21 @@ class Admin extends Api {
 	 * @return void
 	 */
 	public function enqueue_assets( $hook_suffix ) {
-		$screen  = get_current_screen();
-		$is_ours = 'settings_page_' . Settings::PAGE === $hook_suffix
-			|| ( $screen && Example::NAME === $screen->post_type );
+		$screen      = get_current_screen();
+		$is_settings = 'settings_page_' . Settings::PAGE === $hook_suffix;
+		$is_editor   = $screen && 'post' === $screen->base && in_array( $screen->post_type, Data::post_types(), true );
 
-		if ( ! $is_ours ) {
+		if ( ! $is_settings && ! $is_editor ) {
 			return;
 		}
 
-		wp_enqueue_style( 'wp-color-picker' );
+		$deps = array( 'jquery' );
+		if ( $is_settings ) {
+			wp_enqueue_style( 'wp-color-picker' );
+			$deps[] = 'wp-color-picker';
+		}
 		wp_enqueue_style( 'eeat-pt-admin', self::asset_url( 'assets/css/admin.css' ), array(), self::asset_version( 'assets/css/admin.css' ) );
-		wp_enqueue_script( 'eeat-pt-admin', self::asset_url( 'assets/js/admin.js' ), array( 'jquery', 'wp-color-picker' ), self::asset_version( 'assets/js/admin.js' ), true );
+		wp_enqueue_script( 'eeat-pt-admin', self::asset_url( 'assets/js/admin.js' ), $deps, self::asset_version( 'assets/js/admin.js' ), true );
 	}
 
 	/**

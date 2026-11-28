@@ -1,15 +1,38 @@
-/* wp-admin: the settings page and the Items screens. */
+/* wp-admin: the settings page and the "E-E-A-T details" box. */
 .eeat-pt-settings .form-table td fieldset label {
 	margin-bottom: 0.25em;
 }
 
-.column-eeat_pt_thumbnail {
-	width: 60px;
+.eeat-pt-box__intro {
+	color: #50575e;
+	margin-top: 0;
 }
 
-.column-eeat_pt_thumbnail img {
-	border-radius: 2px;
-	height: 48px;
-	object-fit: cover;
-	width: 48px;
+.eeat-pt-box__field {
+	margin: 0 0 1.25em;
+}
+
+.eeat-pt-box__field > label,
+.eeat-pt-box__field > legend {
+	display: inline-block;
+	margin-bottom: 0.35em;
+}
+
+.eeat-pt-box__field .description {
+	display: block;
+	margin-top: 0.25em;
+}
+
+.eeat-pt-faq-editor__row {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	display: grid;
+	gap: 0.5em;
+	margin-bottom: 0.75em;
+	padding: 0.75em;
+}
+
+.eeat-pt-faq-editor__remove {
+	justify-self: start;
 }

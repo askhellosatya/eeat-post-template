@@ -64,17 +64,17 @@ final class Plugin {
 		// Everywhere: front end, admin, AJAX, REST, cron.
 		$parts = array(
 			Installer::class,
-			PostTypes\PostTypes::class,
 			Blocks\Blocks::class,
-			Rest::class,
 			Frontend\Frontend::class,
-			Frontend\Shortcodes::class,
+			Frontend\Schema::class,
 		);
 
 		// wp-admin only.
 		if ( is_admin() ) {
 			$parts[] = Admin\Admin::class;
 			$parts[] = Admin\Settings::class;
+			$parts[] = Admin\PostFields::class;
+			$parts[] = Admin\AuthorFields::class;
 		}
 
 		foreach ( $parts as $part ) {

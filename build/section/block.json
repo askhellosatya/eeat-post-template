@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "eeat-post-template/section",
+  "version": "1.0.0",
+  "title": "E-E-A-T section",
+  "category": "theme",
+  "icon": "id-alt",
+  "description": "Shows the post's E-E-A-T parts: the byline, quick answer, disclosure, FAQ, sources or author box. Use it in a single post template.",
+  "keywords": [
+    "eeat",
+    "author",
+    "byline",
+    "faq",
+    "trust"
+  ],
+  "textdomain": "eeat-post-template",
+  "usesContext": [
+    "postId",
+    "postType"
+  ],
+  "attributes": {
+    "part": {
+      "type": "string",
+      "enum": [
+        "all",
+        "top",
+        "bottom",
+        "byline",
+        "answer",
+        "disclosure",
+        "faq",
+        "sources",
+        "author"
+      ],
+      "default": "all"
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [
+      "wide"
+    ],
+    "spacing": {
+      "margin": true,
+      "padding": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "eeat-pt-frontend",
+  "render": "file:./render.php"
+}
