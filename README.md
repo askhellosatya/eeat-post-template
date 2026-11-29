@@ -105,36 +105,6 @@ loads in this repo: plugin development (hooks, lifecycle, Settings API, security
 the WordPress.org directory guidelines (GPL, naming, Plugin Check). A monthly workflow
 opens a pull request when they change upstream. They are not part of the plugin zip.
 
-## How changes ship
-
-```
-issue  →  branch  →  pull request (Closes #N)  →  squash merge to main  →  automatic release  →  deploy (if enabled)
-```
-
-- **`main` is protected.** Changes go through pull requests, merged with squash.
-  Repository admins can still bypass the rules (e.g. a quick edit on GitHub).
-- **Every PR closes an issue** (you can switch this off: `bin/setup-github.sh --linked-issue off`). The *Linked issue* check fails a PR whose
-  description has no `Closes #N`. One request with several changes = one issue per
-  change, delivered in one PR.
-- **CI** runs on every PR and must pass before merging: PHP 7.4–8.5 syntax, unit tests, integration tests in WordPress (lowest supported and latest), PHPCS, PHPStan, JS/CSS lint, block build and WordPress Plugin Check.
-  Plugin Check fails when `Tested up to` in `readme.txt` is behind the latest WordPress,
-  so bump it after testing each new WordPress version. 
-- **Releases are automatic.** On each merge to `main`, the
-  [Release workflow](.github/workflows/release.yml):
-  1. releases only if the plugin zip would change: it compares the package
-     (everything [`.distignore`](.distignore) doesn't exclude) with the last
-     release. Docs, CI and config changes don't release;
-  2. bumps the version: patch by default, or minor/major when the PR has the
-     `release:minor` / `release:major` label;
-  3. writes the changelog (one line per closed issue, using the issue title) and
-     the new version into `readme.txt` and the plugin header, and commits that to
-     `main`. Issue titles are what users read, so write them for users and never
-     name trademarks such as "Gutenberg" (say "block editor"). Label dev-only
-     issues (CI, tooling, tests) `changelog:skip` to leave them out;
-  4. tags the commit and publishes a GitHub release with the plugin zip
-     (`releases/latest/download/<slug>.zip`).
-- **Deploys are off by default.** See below.
-
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).
