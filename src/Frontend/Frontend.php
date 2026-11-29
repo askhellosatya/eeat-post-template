@@ -247,11 +247,37 @@ class Frontend extends Api {
 			return '';
 		}
 
+		// Never render a part inside itself: a section block placed in the post can be
+		// reached again while the post is being rendered.
+		static $rendering = array();
+
+		$key = $part . ':' . (int) $post_id;
+		if ( isset( $rendering[ $key ] ) ) {
+			return '';
+		}
+
 		$data = Data::for_post( $post_id );
 		if ( ! $data || ! self::has_content( $part, $data ) ) {
 			return '';
 		}
 
+		$rendering[ $key ] = true;
+		$html              = self::render_part_html( $part, $post_id, $context, $data );
+		unset( $rendering[ $key ] );
+
+		return $html;
+	}
+
+	/**
+	 * Build the HTML of one part (render_part() checks it may be shown).
+	 *
+	 * @param string               $part    Part name.
+	 * @param int                  $post_id Post ID.
+	 * @param string               $context "inline" or "sidebar".
+	 * @param array<string, mixed> $data    Data::for_post().
+	 * @return string
+	 */
+	private static function render_part_html( $part, $post_id, $context, array $data ) {
 		$args = array(
 			'data'    => $data,
 			'context' => 'sidebar' === $context ? 'sidebar' : 'inline',

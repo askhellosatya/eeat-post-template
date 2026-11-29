@@ -172,7 +172,10 @@ class Data extends Api {
 		$max      = '2' === (string) self::get_setting( 'toc_levels', '3' ) ? 2 : 3;
 		$headings = array();
 		$used     = array();
-		if ( preg_match_all( '#<h([2-6])(\s[^>]*)?>(.*?)</h\1>#is', do_blocks( $post->post_content ), $matches, PREG_SET_ORDER ) ) {
+		// The saved content, not rendered: rendering blocks here would render this
+		// plugin's own section block, which asks for the headings again (recursion).
+		// Heading blocks and classic content keep their <h2>–<h6> in the saved markup.
+		if ( preg_match_all( '#<h([2-6])(\s[^>]*)?>(.*?)</h\1>#is', (string) $post->post_content, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
 				$id = self::heading_id( $match[2], $match[3], $used );
 				if ( (int) $match[1] > $max || '' === $id ) {

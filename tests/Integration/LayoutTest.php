@@ -101,6 +101,23 @@ class LayoutTest extends \WP_UnitTestCase {
 		$this->assertSame( array( 'first-part', 'detail', 'first-part-2' ), wp_list_pluck( Data::headings( $this->post_id ), 'id' ) );
 	}
 
+	public function test_section_block_inside_its_own_post_does_not_recurse() {
+		$post_id = self::factory()->post->create(
+			array(
+				'post_content' => '<!-- wp:heading --><h2 class="wp-block-heading">Alpha</h2><!-- /wp:heading -->'
+					. '<!-- wp:heading --><h2 class="wp-block-heading">Beta</h2><!-- /wp:heading -->'
+					. '<!-- wp:hs-eeat-single-post-template/section {"part":"toc"} /-->'
+					. '<!-- wp:hs-eeat-single-post-template/section {"part":"all"} /-->',
+			)
+		);
+
+		$this->assertSame( array( 'alpha', 'beta' ), wp_list_pluck( Data::headings( $post_id ), 'id' ) );
+
+		$html = $this->content_on_its_page( $post_id );
+		$this->assertStringContainsString( 'href="#alpha"', $html, 'The block shows the table of contents.' );
+		$this->assertStringContainsString( 'id="beta"', $html );
+	}
+
 	public function test_related_posts_share_a_category() {
 		$category = self::factory()->category->create();
 		wp_set_post_categories( $this->post_id, array( $category ) );
