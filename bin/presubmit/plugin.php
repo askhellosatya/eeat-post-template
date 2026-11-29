@@ -31,7 +31,9 @@ return array(
 			array(
 				'post_status'  => 'publish',
 				'post_title'   => 'A post with E-E-A-T details & more',
-				'post_content' => '<p>Body.</p>',
+				// Headings for the table of contents, and the section block inside the
+				// post itself: rendering it must not render the post again (recursion).
+				'post_content' => '<!-- wp:heading --><h2 class="wp-block-heading">First part</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Body.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">Second part</h2><!-- /wp:heading --><!-- wp:hs-eeat-single-post-template/section {"part":"toc"} /--><!-- wp:hs-eeat-single-post-template/section {"part":"all"} /-->',
 				'post_author'  => get_current_user_id(),
 			)
 		);
@@ -46,6 +48,7 @@ return array(
 		'<!-- wp:hs-eeat-single-post-template/section {"part":"header"} /-->',
 		'<!-- wp:hs-eeat-single-post-template/section {"part":"all"} /-->',
 		'<!-- wp:hs-eeat-single-post-template/section {"part":"sidebar"} /-->',
+		'<!-- wp:post-content /-->',
 	),
 
 	// Extra checks on the rendered HTML.
@@ -54,7 +57,8 @@ return array(
 			. ' summary=' . substr_count( $html, 'class="eeat-pt-summary"' )
 			. ' faq=' . substr_count( $html, 'class="eeat-pt-faq"' )
 			. ' share=' . substr_count( $html, 'eeat-pt-share__list' )
-			. ' svg=' . substr_count( $html, '<svg' );
+			. ' svg=' . substr_count( $html, '<svg' )
+			. ' toc_links=' . substr_count( $html, 'href="#first-part"' );
 	},
 
 	// Prints the settings page (remove the key if the plugin has none).
