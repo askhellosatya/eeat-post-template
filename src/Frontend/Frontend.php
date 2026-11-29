@@ -250,6 +250,7 @@ class Frontend extends Api {
 		// Never render a part inside itself: a section block placed in the post can be
 		// reached again while the post is being rendered.
 		static $rendering = array();
+
 		$key = $part . ':' . (int) $post_id;
 		if ( isset( $rendering[ $key ] ) ) {
 			return '';
